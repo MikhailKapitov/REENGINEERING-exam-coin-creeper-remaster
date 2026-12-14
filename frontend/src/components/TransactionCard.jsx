@@ -1,5 +1,7 @@
 
-export default function TransactionCard({ txn, tags, onUpdate, onDelete }) {
+import { memo } from 'react';
+
+function TransactionCard({ txn, tags, onUpdate, onDelete }) {
   return (
     <div className="transaction-card">
       <input
@@ -52,3 +54,6 @@ export default function TransactionCard({ txn, tags, onUpdate, onDelete }) {
     </div>
   );
 }
+
+// Re-render only when this card's own props change.
+export default memo(TransactionCard);

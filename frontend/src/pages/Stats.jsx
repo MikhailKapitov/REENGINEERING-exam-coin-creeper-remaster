@@ -1,27 +1,17 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pie } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
-import { useDataState } from '../context/DataContext';
+import { useDataState } from '../context/data';
+import DateFilter from '../components/DateFilter';
+import { NO_FILTER, filterByDate } from '../utils';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 export default function Stats() {
   const { transactions, tags } = useDataState();
 
-  // date filters
-  const [start, setStart] = useState('');
-  const [end, setEnd] = useState('');
-  // toggle on/off
-  const [filterOn, setFilterOn] = useState(false);
-
-  // apply filter only when on
-  const filtered = filterOn
-    ? transactions.filter(txn => {
-        if (start && txn.date < start) return false;
-        if (end   && txn.date > end)   return false;
-        return true;
-      })
-    : transactions;
+  const [filter, setFilter] = useState(NO_FILTER);
+  const filtered = useMemo(() => filterByDate(transactions, filter), [transactions, filter]);
 
   // map tag IDs to names
   const tagMap = Object.fromEntries(tags.map(t => [t.id, t.name]));
@@ -80,25 +70,7 @@ export default function Stats() {
     <div style={{ padding: 20 }}>
       <h2>Statistics</h2>
 
-      <div className="filter-wrapper" style={{ marginBottom: 20 }}>
-        <input
-          type="datetime-local"
-          value={start}
-          onChange={e => setStart(e.target.value)}
-        />
-        <input
-          type="datetime-local"
-          value={end}
-          onChange={e => setEnd(e.target.value)}
-        />
-        <button
-          onClick={() => setFilterOn(on => !on)}
-          style={{ fontSize: '1.2rem' }}
-          aria-label={filterOn ? 'Turn filter off' : 'Turn filter on'}
-        >
-          {filterOn ? '✓' : '✕'}
-        </button>
-      </div>
+      <DateFilter value={filter} onChange={setFilter} style={{ marginBottom: 20 }} />
 
       <div className="stats-charts" style={{ display: 'flex', justifyContent: 'space-around' }}>
         <div>
