@@ -1,0 +1,17 @@
+
+> topomodoro@0.0.0 build
+> vite build
+
+vite v6.1.1 building for production...
+transforming...
+✓ 83 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.52 kB │ gzip:   0.32 kB
+dist/assets/minecraft_rus_regular-BN8WV5sO.woff2    4.27 kB
+dist/assets/creeper_favicon-CU1OEP7M.ico           16.96 kB
+dist/assets/minecraft_rus_regular-D6Bitiws.ttf     21.81 kB
+dist/assets/minecraft_rus_regular-B-kVXnvq.svg     73.00 kB │ gzip:   6.75 kB
+dist/assets/index-D9WcaXHI.css                      9.35 kB │ gzip:   2.32 kB
+dist/assets/index-DevQIS9M.js                     398.69 kB │ gzip: 133.59 kB
+✓ built in 1.36s
