@@ -1,12 +1,20 @@
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 
-export const BASE_URL = 'http://localhost:8000';
+// Same origin as the page: nginx (production) or the Vite dev server proxies /api to the backend.
+export const BASE_URL = '/api';
+
+export class ApiError extends Error {
+  constructor(message, status) {
+    super(message);
+    this.status = status;
+  }
+}
 
 async function request(path, opts = {}) {
   const res = await fetch(`${BASE_URL}${path}`, opts);
-  const payload = await res.json();
-  if (!res.ok) throw new Error(payload.error || 'Request failed');
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(payload.error || 'Server unavailable, please try again later', res.status);
   return payload;
 }
 

@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from 'react-router';
 import { useDataState } from '../context/DataContext';
+import logo from '../images/Chicken Jockey.png';
 
 export default function Header() {
   const { token, logout } = useDataState();
@@ -8,7 +9,7 @@ export default function Header() {
   return (
     <header id="header">
       <div id="navbar-wrapper">
-        <img src="/src/images/Chicken Jockey.png" alt="logo" style={{ width: '4rem', height: 'auto' }} />
+        <img src={logo} alt="logo" style={{ width: '4rem', height: 'auto' }} />
         <div className="nav-buttons">
           {token && (
             <>

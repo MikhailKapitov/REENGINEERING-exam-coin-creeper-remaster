@@ -2,50 +2,10 @@ import { useState } from 'react';
 import { useDataState, useDataDispatch } from '../context/DataContext';
 import TransactionCard from '../components/TransactionCard';
 import { v4 as uuidv4 } from 'uuid';
-import confetti from 'canvas-confetti';
+import { moneyBlast } from '../effects';
+import emerald from '../images/emerald-Photoroom.png';
 
 export default function Dashboard() {
-
-  // I got the audio from the game's Wiki: https://minecraft.wiki/w/Category:Explosion_sounds .
-  const audioFiles = [
-    Object.assign(new Audio('/src/sounds/Explosion1.ogg'), { volume: 0.1 }),
-    Object.assign(new Audio('/src/sounds/Explosion2.ogg'), { volume: 0.1 }),
-    Object.assign(new Audio('/src/sounds/Explosion3.ogg'), { volume: 0.1 }),
-    Object.assign(new Audio('/src/sounds/Explosion4.ogg'), { volume: 0.1 }),
-  ];
-
-  function triggerExplosion(x, y) {
-
-    const shapes = [
-      confetti.shapeFromText({ text: '💸', scalar: 1.0 }),
-      confetti.shapeFromText({ text: '💵', scalar: 1.0 }),
-      confetti.shapeFromText({ text: '💶', scalar: 1.0 }),
-      confetti.shapeFromText({ text: '💴', scalar: 1.0 }),
-      confetti.shapeFromText({ text: '💷', scalar: 1.0 }),
-      confetti.shapeFromText({ text: '🪙', scalar: 1.0 }),
-      confetti.shapeFromText({ text: '💰', scalar: 1.0 }),
-      confetti.shapeFromText({ text: '💳', scalar: 1.0 }),
-      confetti.shapeFromText({ text: '💲', scalar: 1.0 }),
-    ]
-
-    audioFiles[Math.floor(Math.random() * audioFiles.length)].play();
-
-    for (let startVelocity = 16; startVelocity <= 32; startVelocity += 8) {
-      for (let scalar = 1; scalar <= 8; scalar *= 2) {
-        confetti({
-          shapes: shapes,
-          spread: 360,
-          startVelocity: startVelocity,
-          scalar: scalar,
-          decay: 0.99,
-          gravity: 0.33,
-          particleCount: 16 / scalar,
-          origin: {x: x / window.innerWidth, y: y / window.innerHeight}
-        });
-      }
-    }
-
-  }
 
   const { balance, transactions, tags } = useDataState();
   const dispatch = useDataDispatch();
@@ -83,14 +43,7 @@ export default function Dashboard() {
   };
 
   const deleteTxn = (id, event) => {
-    console.log(event);
-    const txnToDelete = transactions.find(t => t.id === id);
-    if (txnToDelete && true) { // Math.abs(txnToDelete.amount) === 555
-      const isTouch = event.type === 'touchend';
-      const posX = isTouch ? event.changedTouches[0].clientX : event.clientX;
-      const posY = isTouch ? event.changedTouches[0].clientY : event.clientY;
-      triggerExplosion(posX, posY);
-    }
+    moneyBlast(event);
     const txns = transactions.filter(t => t.id !== id);
     dispatch({ type: 'UPDATE_ALL', data: { transactions: txns, balance: recalc(txns) } });
   };
@@ -98,7 +51,7 @@ export default function Dashboard() {
   return (
     <div id="content-wrapper">
       <div className="balance-display-wrapper">
-        <div id="balance-display">{balance.toFixed(2)} <img src="/src/images/emerald-Photoroom.png" alt="coin" style={{ width: '3rem', verticalAlign: 'middle' }} /></div>
+        <div id="balance-display">{balance.toFixed(2)} <img src={emerald} alt="coin" style={{ width: '3rem', verticalAlign: 'middle' }} /></div>
         <button id="add-transaction-button" onClick={addTxn}>+</button>
       </div>
 
