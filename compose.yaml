@@ -1,0 +1,28 @@
+# docker compose up --build -d   ->   http://localhost:8080
+name: coin-creeper
+
+services:
+  backend:
+    build: ./backend
+    image: coin-creeper-backend:${APP_VERSION:-latest}
+    environment:
+      ROOT_PATH: /api                       # served behind nginx at /api (for /api/docs)
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      # SECRET_KEY: optional; if unset, a key is generated once and stored in the data volume
+    volumes:
+      - data:/data
+    restart: unless-stopped
+    # not published: only reachable through nginx
+
+  web:
+    build: ./frontend
+    image: coin-creeper-web:${APP_VERSION:-latest}
+    ports:
+      - "${PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  data:
