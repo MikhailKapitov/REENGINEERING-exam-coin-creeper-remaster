@@ -4,7 +4,7 @@ import TransactionCard from '../components/TransactionCard';
 import DateFilter from '../components/DateFilter';
 import { moneyBlast } from '../effects';
 import { NO_FILTER, filterByDate, newTransaction } from '../utils';
-import emerald from '../images/emerald-Photoroom.png';
+import emerald from '../images/emerald.webp';
 
 export default function Dashboard() {
   const { balance, transactions, tags } = useDataState();
