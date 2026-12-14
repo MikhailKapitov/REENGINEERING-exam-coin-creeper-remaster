@@ -37,3 +37,4 @@ coverage/
 frontend/coverage/
 
 backups/
+.venv-ci/

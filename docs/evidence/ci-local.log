@@ -1,0 +1,238 @@
+# Output of scripts/ci.sh (same steps as .github/workflows/ci.yml), run locally on 2026-12-14 21:39 +05
+
+=== backend: install ===
+
+=== backend: tests ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: coin-creeper/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.15.0, anyio-4.16.0, cov-7.1.0
+collected 23 items
+
+tests/test_api_contract.py ............                                  [ 52%]
+tests/test_app.py .......                                                [ 82%]
+tests/test_legacy_defects.py ....                                        [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name              Stmts   Miss  Cover
+-------------------------------------
+app/__init__.py       0      0   100%
+app/main.py          84      1    99%
+app/storage.py       53      0   100%
+-------------------------------------
+TOTAL               137      1    99%
+============================== 23 passed in 5.34s ==============================
+
+=== backend: pip-audit ===
+No known vulnerabilities found
+
+=== frontend: npm ci ===
+
+added 224 packages in 2s
+
+=== frontend: lint ===
+
+> coin-creeper@2.0.0 lint
+> eslint .
+
+
+=== frontend: tests ===
+
+> coin-creeper@2.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 coin-creeper/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+   Start at  21:39:05
+   Duration  3.32s (tests 63%, environment 21%, transform 10%, import 6%)
+
+
+=== frontend: build ===
+
+> coin-creeper@2.0.0 build
+> vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 147 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      0.51 kB │ gzip:  0.32 kB
+dist/assets/minecraft_rus_regular-BN8WV5sO.woff2     4.27 kB
+dist/assets/logo-CosSwEN9.webp                       7.01 kB
+dist/assets/Firework_blast-Cl-9xCN5.ogg             11.07 kB
+dist/assets/Firework_blast_far-C6x4DmmP.ogg         14.72 kB
+dist/assets/creeper_favicon-CU1OEP7M.ico            16.95 kB
+dist/assets/Firework_large_blast-CYkOSJB4.ogg       17.30 kB
+dist/assets/Explosion1-D5rHAtaC.ogg                 19.73 kB
+dist/assets/Firework_large_blast_far-DMJ8wO-a.ogg   21.91 kB
+dist/assets/Explosion4-Bs8mSN9q.ogg                 25.09 kB
+dist/assets/Explosion2-KmOKC6GC.ogg                 25.24 kB
+dist/assets/Explosion3-BYPq0L_q.ogg                 25.29 kB
+dist/assets/index-C-x6C0ic.css                       8.94 kB │ gzip:  2.17 kB
+dist/assets/Stats-BvYBf2aG.js                      170.39 kB │ gzip: 59.33 kB
+dist/assets/index-Bu6k04aj.js                      294.00 kB │ gzip: 98.29 kB
+
+✓ built in 362ms
+
+=== frontend: npm audit ===
+found 0 vulnerabilities
+
+=== stack: build + start ===
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.20kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 804B done
+#2 DONE 0.0s
+
+#3 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [web internal] load build definition from Dockerfile
+#4 transferring dockerfile: 597B done
+#4 DONE 0.0s
+
+#5 [web internal] load metadata for docker.io/library/node:24-alpine
+#5 DONE 0.0s
+
+#6 [backend internal] load .dockerignore
+#6 transferring context: 132B done
+#6 DONE 0.0s
+
+#7 [web internal] load metadata for docker.io/library/nginx:1.30-alpine
+#7 ...
+
+#8 [backend 1/6] FROM docker.io/library/python:3.12-slim
+#8 DONE 0.0s
+
+#9 [backend internal] load build context
+#9 transferring context: 368B done
+#9 DONE 0.0s
+
+#10 [backend 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [backend 3/6] COPY requirements.txt .
+#11 CACHED
+
+#12 [backend 5/6] COPY app ./app
+#12 CACHED
+
+#13 [backend 4/6] RUN pip install -r requirements.txt
+#13 CACHED
+
+#14 [backend 6/6] RUN useradd --system --uid 10001 app && mkdir -p /data && chown app /data
+#14 CACHED
+
+#15 [backend] exporting to image
+#15 exporting layers done
+#15 writing image sha256:85844b61080e4c3eec71b659c14daf205a9dd89c2e030db0981eaf3514ef25d5 done
+#15 naming to docker.io/library/coin-creeper-backend:latest done
+#15 DONE 0.0s
+
+#16 [backend] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#7 [web internal] load metadata for docker.io/library/nginx:1.30-alpine
+#7 DONE 1.2s
+
+#17 [web internal] load .dockerignore
+#17 transferring context: 81B done
+#17 DONE 0.0s
+
+#18 [web stage-1 1/4] FROM docker.io/library/nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+#18 DONE 0.0s
+
+#19 [web build 1/6] FROM docker.io/library/node:24-alpine
+#19 DONE 0.0s
+
+#20 [web internal] load build context
+#20 transferring context: 4.16kB done
+#20 DONE 0.0s
+
+#21 [web build 5/6] COPY . .
+#21 CACHED
+
+#22 [web stage-1 2/4] COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+#22 CACHED
+
+#23 [web build 6/6] RUN npm run build
+#23 CACHED
+
+#24 [web build 4/6] RUN npm ci --no-audit --no-fund
+#24 CACHED
+
+#25 [web build 2/6] WORKDIR /app
+#25 CACHED
+
+#26 [web stage-1 3/4] COPY nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
+#26 CACHED
+
+#27 [web build 3/6] COPY package.json package-lock.json ./
+#27 CACHED
+
+#28 [web stage-1 4/4] COPY --from=build /app/dist /usr/share/nginx/html
+#28 CACHED
+
+#29 [web] exporting to image
+#29 exporting layers done
+#29 writing image sha256:8f660bfd3c65eb2811e0357f9ea35bbadf33674f067e31e428134f876b5d3178 done
+#29 naming to docker.io/library/coin-creeper-web:latest done
+#29 DONE 0.0s
+
+#30 [web] resolving provenance for metadata file
+#30 DONE 0.0s
+ coin-creeper-backend:latest  Built
+ coin-creeper-web:latest  Built
+ Network coin-creeper-ci_default  Creating
+ Network coin-creeper-ci_default  Created
+ Volume coin-creeper-ci_data  Creating
+ Volume coin-creeper-ci_data  Created
+ Container coin-creeper-ci-backend-1  Creating
+ Container coin-creeper-ci-backend-1  Created
+ Container coin-creeper-ci-web-1  Creating
+ Container coin-creeper-ci-web-1  Created
+ Container coin-creeper-ci-backend-1  Starting
+ Container coin-creeper-ci-backend-1  Started
+ Container coin-creeper-ci-backend-1  Waiting
+ Container coin-creeper-ci-backend-1  Healthy
+ Container coin-creeper-ci-web-1  Starting
+ Container coin-creeper-ci-web-1  Started
+ Container coin-creeper-ci-web-1  Waiting
+ Container coin-creeper-ci-backend-1  Waiting
+ Container coin-creeper-ci-backend-1  Healthy
+ Container coin-creeper-ci-web-1  Healthy
+
+=== stack: smoke test ===
+ok   index.html served
+ok   client-side route /dashboard -> index.html
+ok   backend healthy behind /api
+ok   security headers present
+ok   caching: index no-cache, assets immutable
+ok   register + authenticated GET /api/data
+ok   unauthenticated request rejected
+SMOKE TEST PASSED (http://localhost:18080)
+
+=== stack: e2e UI tests ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: coin-creeper
+plugins: platformdirs-4.15.0, anyio-4.16.0, cov-7.1.0
+collected 3 items
+
+e2e/test_ui.py ...                                                       [100%]
+
+============================== 3 passed in 5.16s ===============================
+
+=== ALL CHECKS PASSED ===
+exit 0
