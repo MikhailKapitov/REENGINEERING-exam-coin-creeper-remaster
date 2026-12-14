@@ -14,4 +14,9 @@ export default defineConfig({
   plugins: [react()],
   server: { proxy: api },
   preview: { proxy: api },
+  test: {
+    environment: 'happy-dom',
+    env: { TZ: 'Asia/Almaty' }, // UTC+5, to catch UTC/local-time mix-ups
+    coverage: { include: ['src/**'], reporter: ['text-summary', 'text'] },
+  },
 })
