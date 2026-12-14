@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate, Outlet } from 'react-router';
 import { lazy, Suspense } from 'react';
-import { useDataState } from './context/data';
+import { useDataDispatch, useDataState } from './context/data';
 import Header from './components/Header';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -10,20 +10,44 @@ import Settings from './pages/Settings';
 // Chart.js is only needed on the Stats page: load it on demand.
 const Stats = lazy(() => import('./pages/Stats'));
 
+// Pages that need a session show nothing editable until the user's data has
+// loaded: edits made before that would be discarded by the load.
 function RequireAuth() {
+  const { token, loaded, error } = useDataState();
+  const dispatch = useDataDispatch();
+  if (!token) return <Navigate to="/login" replace />;
+  if (loaded) return <Outlet />;
+  return (
+    <div className="load-status" role="status">
+      {error ? (
+        <>
+          <p>{error}</p>
+          <button onClick={() => dispatch({ type: 'RETRY_LOAD' })}>Retry</button>
+        </>
+      ) : (
+        <p>Loading…</p>
+      )}
+    </div>
+  );
+}
+
+// Login and registration only make sense without a session.
+function GuestOnly() {
   const { token } = useDataState();
-  return token ? <Outlet /> : <Navigate to="/login" replace />;
+  return token ? <Navigate to="/dashboard" replace /> : <Outlet />;
 }
 
 export default function App() {
-  const { error } = useDataState();
+  const { error, loaded } = useDataState();
   return (
     <>
       <Header />
-      {error && <p role="alert" className="error-banner">{error}</p>}
+      {loaded && error && <p role="alert" className="error-banner">{error}</p>}
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route element={<GuestOnly />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+        </Route>
 
         <Route element={<RequireAuth />}>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />

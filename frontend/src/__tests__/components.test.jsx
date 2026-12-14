@@ -12,7 +12,7 @@ vi.mock('../api', async importOriginal => ({
   loadData: vi.fn(),
   saveData: vi.fn(),
 }));
-vi.mock('../effects', () => ({ moneyBlast: vi.fn(), fireworkBlastEffect: vi.fn() }));
+vi.mock('../effects', () => ({ moneyBlast: vi.fn() }));
 
 afterEach(cleanup);
 

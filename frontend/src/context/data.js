@@ -12,7 +12,7 @@ export const useDataDispatch = () => useContext(DispatchContext);
 // `loaded`: server data has arrived (never save before that, or an empty local
 // state could overwrite it). `version`: counts local edits; each new version is saved.
 export function initialState(token = null) {
-  return { token, balance: 0, transactions: [], tags: [OTHER_TAG], loaded: false, version: 0, error: null };
+  return { token, balance: 0, transactions: [], tags: [OTHER_TAG], loaded: false, version: 0, error: null, loadAttempt: 0 };
 }
 
 function edit(state, changes) {
@@ -24,7 +24,10 @@ function edit(state, changes) {
 export function reducer(state, action) {
   switch (action.type) {
     case 'SET_TOKEN':
-      return { ...state, token: action.token, error: null };
+      // A new session starts empty: never carry the previous user's data over.
+      return initialState(action.token);
+    case 'RETRY_LOAD':
+      return { ...state, error: null, loadAttempt: state.loadAttempt + 1 };
     case 'LOGOUT':
       return initialState();
     case 'LOAD_SUCCESS': {
