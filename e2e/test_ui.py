@@ -49,11 +49,13 @@ def test_full_user_journey(page):
     page.locator("#add-transaction-button").click()
     card = page.locator(".transaction-card").first
     card.locator(".transaction-name").fill("Coffee")
-    card.locator(".transaction-value-number").fill("150")
+    # the debounced save that contains the final amount must reach the server
+    with page.expect_response(lambda r: r.url.endswith("/api/data") and r.request.method == "POST"
+                              and '"amount":150' in (r.request.post_data or ""), timeout=10_000):
+        card.locator(".transaction-value-number").fill("150")
     expect(page.locator("#balance-display")).to_contain_text("150.00")
 
-    # data is saved (debounced) and survives a reload
-    page.wait_for_timeout(1500)
+    # ...and survives a reload
     page.reload()
     expect(page.locator(".transaction-name").first).to_have_value("Coffee")
     expect(page.locator("#balance-display")).to_contain_text("150.00")
@@ -87,5 +89,19 @@ def test_deep_link_and_images_load(page):
     register(page, f"e2e-{uuid.uuid4().hex[:8]}@test.local")
     page.goto(f"{APP_URL}/stats")  # full page load of a client-side route
     expect(page.get_by_role("heading", name="Statistics")).to_be_visible()
-    broken = page.evaluate("[...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)")
+    expect(page.locator("canvas")).to_have_count(2)  # both pie charts (lazy-loaded Chart.js)
+    page.wait_for_function("[...document.images].every(i => i.complete)")
+    broken = page.evaluate("[...document.images].filter(i => i.naturalWidth === 0).map(i => i.src)")
     assert broken == []
+
+
+def test_tags(page):
+    register(page, f"e2e-{uuid.uuid4().hex[:8]}@test.local")
+    page.goto(f"{APP_URL}/settings")
+    page.get_by_placeholder("New tag name").fill("Food")
+    page.get_by_role("button", name="Add Tag").click()
+    expect(page.locator(".tag-card")).to_have_count(2)  # Other + Food
+    page.locator(".tag-card", has_text="Food").get_by_role("button", name="X").click()
+    expect(page.locator(".tag-card")).to_have_count(1)
+    page.locator(".tag-card", has_text="Other").get_by_role("button", name="X").click()  # refused (alert)
+    expect(page.locator(".tag-card", has_text="Other")).to_have_count(1)

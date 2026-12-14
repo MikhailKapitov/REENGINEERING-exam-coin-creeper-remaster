@@ -56,3 +56,16 @@ describe('reducer', () => {
     expect(() => reducer(initialState(), { type: 'NOPE' })).toThrow('Unknown action');
   });
 });
+
+describe('sessions', () => {
+  it('starts a clean session on a new token (no data carried over to another user)', () => {
+    let s = loaded({ transactions: [txn('a', 5)], tags: [OTHER_TAG] });
+    s = reducer(s, { type: 'ADD_TXN', txn: txn('b', 1) });
+    expect(reducer(s, { type: 'SET_TOKEN', token: 'other' })).toEqual(initialState('other'));
+  });
+
+  it('retries a failed load', () => {
+    const failed = reducer(initialState('tok'), { type: 'ERROR', error: 'offline' });
+    expect(reducer(failed, { type: 'RETRY_LOAD' })).toMatchObject({ error: null, loadAttempt: 1, loaded: false });
+  });
+});

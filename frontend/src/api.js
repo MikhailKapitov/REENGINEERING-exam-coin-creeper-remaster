@@ -43,9 +43,12 @@ export function loadData(token) {
   });
 }
 
-export function saveData(token, data) {
+// keepalive: lets a save started while the page is being closed still complete
+// (browsers cap keepalive bodies at 64 KB; larger saves may not survive a closing tab).
+export function saveData(token, data, { keepalive = false } = {}) {
   return request('/data', {
     method: 'POST',
+    keepalive,
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
