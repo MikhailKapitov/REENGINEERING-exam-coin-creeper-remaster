@@ -208,13 +208,13 @@ s = new_slide("Governance: hybrid life cycle, backlog, risks", "3 · Management"
 text(s, M, Inches(1.7), Inches(6.1), Inches(0.5), ["assess → plan → baseline → implement → evaluate → release → defend"], size=16, bold=True, color=BLUE)
 text(s, M, Inches(2.25), Inches(6.1), Inches(4.8), [
     ("Predictive frame + Kanban flow (WIP 1, branch per item)", {"bullet": True}),
-    ("11 backlog items, MoSCoW; PERT estimate 48.9 h", {"bullet": True}),
+    ("11 planned backlog items (+1: review), MoSCoW; PERT 48.9 h", {"bullet": True}),
     ("Merge gate: all tests green; API contract tests gate the backend", {"bullet": True}),
     ("SemVer, CHANGELOG, tags v1.0-legacy → v2.0.0", {"bullet": True}),
 ], size=16)
 table(s, [["Top risks", "Mitigation → outcome"],
           ["Major upgrades break the app", "branch + tests → 1 import changed"],
-          ["Backend swap changes the API", "contract tests first → 12/12 pass on both"],
+          ["Backend swap changes the API", "contract tests first → 15/15 pass on both"],
           ["Users locked out by new hash library", "digest comparison → identical"],
           ["New framework slower", "benchmarks → trade-off found, documented"],
           ["AI-written code wrong", "tests, measurement, independent review → bugs found and fixed"]],
@@ -260,10 +260,10 @@ s = new_slide("Implementation: one branch per backlog item", "5 · Implementatio
               "reproduces the legacy error format exactly; Pydantic validation removes the whole class of crash bugs. "
               "Frontend: build fixed, effects in one module, reducer with explicit actions, memoised cards, shared AuthForm "
               "and DateFilter, lazy Stats page.")
-table(s, [["Branch", "What changed"],
+table(s, [["Branch", "What changed (counts at merge time)"],
           ["test/api-characterization", "16 black-box API tests + legacy baseline"],
           ["feat/backend-fastapi", "FastAPI + SQLite, same contract, no password logging"],
-          ["chore/frontend-deps", "all deps current; crypto-js → @noble/hashes; react-router 8"],
+          ["chore/frontend-deps", "all deps upgraded; crypto-js → @noble/hashes; react-router 8"],
           ["fix/build-assets-api", "working production build, /api, sounds loaded on first use"],
           ["refactor/frontend", "reducer actions, memoised cards, de-duplication, 3 bug fixes"],
           ["perf/static-assets", "logo 372 → 7 kB, woff2 only, dead files removed"],
@@ -300,7 +300,7 @@ text(s, Inches(8.4), Inches(1.75), Inches(4.4), Inches(5), [
 
 # ---------- 11. results ----------
 s = new_slide("Before and after", "6 · Evaluation",
-              "Static quality: zero known vulnerabilities, everything current, lint clean, duplication and complexity down, "
+              "Static quality: zero known vulnerabilities, all but one types-only patch current, lint clean, duplication and complexity down, "
               "tests from zero to 66 plus a smoke test. Backend coverage is high because the contract tests exercise all routes.")
 SKIP = ("Python dependencies", "Non-blank lines", "Backend maintainability")  # in the report; too much for a slide
 METRICS = [r for r in json.load(open(ROOT / "docs" / "slides" / "metrics.json")) if not r[0].startswith(SKIP)]

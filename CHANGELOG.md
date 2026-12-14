@@ -40,7 +40,8 @@ Re-engineering release (SFT7303 final project). Same UI, same API.
   data into the new account; edits made less than a second before logging out were lost; nginx kept a stale backend
   IP after the backend was recreated (502); 404s under `/assets/` were cacheable for a year; tokens without expiry
   were accepted; NaN/Infinity were stored as invalid JSON; a lone Unicode surrogate caused a plain-text 500;
-  `/data/` redirected to an internal URL.
+  `/data/` redirected to an internal URL; `restore.sh` could replace the database with a corrupt file without a
+  safety copy (second review round).
 
 ### Removed
 - Unused files (`App.css`, `index.css`, `static_version.html`, template SVGs), IE-era font formats.
