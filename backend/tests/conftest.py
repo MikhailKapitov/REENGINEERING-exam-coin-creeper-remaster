@@ -14,12 +14,15 @@ import socket
 import subprocess
 import sys
 import time
+import tempfile
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 import httpx
 import pytest
 
+os.environ.setdefault("DATA_DIR", tempfile.mkdtemp(prefix="coin-creeper-test-"))  # for in-process imports
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -29,18 +32,14 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
-@pytest.fixture(scope="session")
-def api_url(tmp_path_factory):
-    if os.environ.get("API_URL"):
-        yield os.environ["API_URL"].rstrip("/")
-        return
-
+@contextmanager
+def run_server(data_dir):
+    """Start the current backend on a free port; yields its base URL."""
     port = _free_port()
-    env = {**os.environ, "DATA_DIR": str(tmp_path_factory.mktemp("data"))}
     proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port), "--log-level", "warning"],
         cwd=BACKEND_DIR,
-        env=env,
+        env={**os.environ, "DATA_DIR": str(data_dir)},
     )
     url = f"http://127.0.0.1:{port}"
     try:
@@ -59,6 +58,15 @@ def api_url(tmp_path_factory):
         proc.wait(timeout=10)
 
 
+@pytest.fixture(scope="session")
+def api_url(tmp_path_factory):
+    if os.environ.get("API_URL"):
+        yield os.environ["API_URL"].rstrip("/")
+        return
+    with run_server(tmp_path_factory.mktemp("data")) as url:
+        yield url
+
+
 @pytest.fixture
 def client(api_url):
     with httpx.Client(base_url=api_url, timeout=10) as c:
@@ -74,3 +82,8 @@ def creds():
 @pytest.fixture
 def token(client, creds):
     return client.post("/register", json=creds).json()["token"]
+
+
+@pytest.fixture
+def start_server():
+    return run_server
