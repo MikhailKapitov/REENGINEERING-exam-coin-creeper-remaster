@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useDataState, useDataDispatch } from '../context/DataContext';
 import TransactionCard from '../components/TransactionCard';
 import { v4 as uuidv4 } from 'uuid';

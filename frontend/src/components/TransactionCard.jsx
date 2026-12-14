@@ -1,4 +1,3 @@
-import React from 'react';
 
 export default function TransactionCard({ txn, tags, onUpdate, onDelete }) {
   return (
