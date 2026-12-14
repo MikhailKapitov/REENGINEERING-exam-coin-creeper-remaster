@@ -55,3 +55,55 @@ def test_valid_token_for_unknown_user_is_rejected():
     for r in (client.get("/data", headers=headers), client.post("/data", json={}, headers=headers)):
         assert r.status_code == 401
         assert r.json() == {"error": "Invalid token"}
+
+
+def test_token_without_expiry_is_rejected():
+    import jwt
+    from fastapi.testclient import TestClient
+
+    client = TestClient(main.app)
+    email = "noexp@test.local"
+    main.store.create_user(email, main.hasher.hash("x"), {})
+    forever = jwt.encode({"email": email}, main.SECRET_KEY, algorithm="HS256")
+    r = client.get("/data", headers={"Authorization": f"Bearer {forever}"})
+    assert r.status_code == 401
+    assert r.json() == {"error": "Invalid token"}
+
+
+def test_too_large_body_gets_a_json_413():
+    from fastapi.testclient import TestClient
+
+    r = TestClient(main.app).post("/data", content=b"x" * (main.MAX_BODY_BYTES + 1),
+                                  headers={"Content-Type": "application/json"})
+    assert r.status_code == 413
+    assert r.json() == {"error": "Request too large"}
+
+
+def test_api_docs_are_off_by_default():
+    from fastapi.testclient import TestClient
+
+    client = TestClient(main.app)
+    assert client.get("/docs").status_code == 404
+    assert client.get("/openapi.json").status_code == 404
+
+
+def test_unexpected_errors_keep_the_error_format(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    def boom():
+        raise RuntimeError("simulated bug")
+
+    monkeypatch.setattr(main.store, "ping", boom)
+    r = TestClient(main.app, raise_server_exceptions=False).get("/health")
+    assert r.status_code == 500
+    assert r.json() == {"error": "Internal server error"}
+
+
+def test_token_with_non_string_email_is_rejected():
+    import jwt
+    from fastapi.testclient import TestClient
+
+    odd = jwt.encode({"email": 42, "exp": 4102444800}, main.SECRET_KEY, algorithm="HS256")
+    r = TestClient(main.app).get("/data", headers={"Authorization": f"Bearer {odd}"})
+    assert r.status_code == 401
+    assert r.json() == {"error": "Invalid token"}
