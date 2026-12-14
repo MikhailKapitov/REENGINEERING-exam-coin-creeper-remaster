@@ -1,0 +1,79 @@
+{
+ "label": "new",
+ "1_first_visit_login": {
+  "requests": 5,
+  "kbytes": 111.7,
+  "audio_requests": 0,
+  "audio_kbytes": 0.0,
+  "by_type": {
+   "Document": {
+    "requests": 1,
+    "kbytes": 1.1
+   },
+   "Script": {
+    "requests": 1,
+    "kbytes": 95.5
+   },
+   "Stylesheet": {
+    "requests": 1,
+    "kbytes": 2.8
+   },
+   "Image": {
+    "requests": 1,
+    "kbytes": 7.5
+   },
+   "Font": {
+    "requests": 1,
+    "kbytes": 4.8
+   }
+  }
+ },
+ "2_open_dashboard": {
+  "requests": 2,
+  "kbytes": 1.6,
+  "audio_requests": 0,
+  "audio_kbytes": 0.0,
+  "by_type": {
+   "Document": {
+    "requests": 1,
+    "kbytes": 1.1
+   },
+   "Fetch": {
+    "requests": 1,
+    "kbytes": 0.5
+   }
+  }
+ },
+ "3_session_type50_delete5": {
+  "requests": 5,
+  "kbytes": 95.9,
+  "audio_requests": 4,
+  "audio_kbytes": 95.8,
+  "by_type": {
+   "Media": {
+    "requests": 4,
+    "kbytes": 95.8
+   },
+   "Fetch": {
+    "requests": 1,
+    "kbytes": 0.2
+   }
+  }
+ },
+ "4_repeat_visit": {
+  "requests": 2,
+  "kbytes": 1.0,
+  "audio_requests": 0,
+  "audio_kbytes": 0.0,
+  "by_type": {
+   "Document": {
+    "requests": 1,
+    "kbytes": 0.5
+   },
+   "Fetch": {
+    "requests": 1,
+    "kbytes": 0.5
+   }
+  }
+ }
+}

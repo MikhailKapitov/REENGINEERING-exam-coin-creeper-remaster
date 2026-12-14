@@ -1,0 +1,5 @@
+label,transactions,median_ms,p95_ms
+new,100,2,2.9
+new,500,3.8,4.7
+new,1000,4.6,6.3
+new,2000,5.9,8.3

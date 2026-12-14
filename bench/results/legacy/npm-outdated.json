@@ -8,8 +8,8 @@
   },
   "@types/react": {
     "current": "19.0.10",
-    "wanted": "19.3.3",
-    "latest": "19.3.3",
+    "wanted": "19.3.4",
+    "latest": "19.3.4",
     "dependent": "frontend",
     "location": "frontend/node_modules/@types/react"
   },
