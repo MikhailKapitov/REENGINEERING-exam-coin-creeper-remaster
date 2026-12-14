@@ -1,28 +1,40 @@
 # docker compose up --build -d   ->   http://localhost:8080
 name: coin-creeper
 
+# Both containers: non-root, no Linux capabilities, no privilege escalation,
+# read-only root filesystem (writable: the data volume and a small /tmp).
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
 services:
   backend:
     build: ./backend
     image: coin-creeper-backend:${APP_VERSION:-latest}
     environment:
-      ROOT_PATH: /api                       # served behind nginx at /api (for /api/docs)
+      ROOT_PATH: /api                       # served behind nginx at /api
       WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
-      # SECRET_KEY: optional; if unset, a key is generated once and stored in the data volume
+      API_DOCS: ${API_DOCS:-0}              # 1 = interactive docs at /api/docs
+      # SECRET_KEY: recommended in production; if unset, a key is generated once and
+      # stored in the database (then backups contain it - treat them as secrets)
+      SECRET_KEY: ${SECRET_KEY:-}
     volumes:
       - data:/data
-    restart: unless-stopped
+    <<: *hardened
     # not published: only reachable through nginx
 
   web:
     build: ./frontend
     image: coin-creeper-web:${APP_VERSION:-latest}
     ports:
-      - "${PORT:-8080}:80"
+      - "${PORT:-8080}:8080"                # PORT=127.0.0.1:8080 to listen on localhost only
     depends_on:
       backend:
         condition: service_healthy
-    restart: unless-stopped
+    <<: *hardened
 
 volumes:
   data:
