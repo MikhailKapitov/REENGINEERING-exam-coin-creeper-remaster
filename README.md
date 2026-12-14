@@ -10,7 +10,7 @@ same app, same look, same API, re-engineered underneath.
 |---|---|---|
 | Run it | Vite dev server + `python server.py` (no prod build worked) | `docker compose up` — one port |
 | Backend | `http.server`, single thread, data in memory | FastAPI + SQLite, thread pool / workers |
-| Frontend deps | 21 known vulnerabilities, 17 of 18 outdated | 0 known vulnerabilities, current (Dependabot keeps them so) |
+| Frontend deps | 21 known vulnerabilities, 17 of 18 outdated | 0 known vulnerabilities; 1 of 23 a types-only patch behind (Dependabot configured) |
 | Tests / CI | none | backend, frontend and end-to-end tests, security scans, GitHub Actions |
 
 Details and measurements: [`docs/REPORT.pdf`](docs/REPORT.pdf) · slides: [`docs/slides.pdf`](docs/slides.pdf) (`.odp` alongside).
@@ -81,7 +81,7 @@ analysis), dependency audits, then the whole stack: Trivy image scan, smoke and 
 
 ```bash
 scripts/backup.sh                         # -> backups/coin-creeper-<timestamp>.db
-scripts/restore.sh backups/<file>.db      # safety backup, stop backend, restore, start, wait until healthy
+scripts/restore.sh backups/<file>.db      # checks the file, safety backup, restore, wait until healthy (reverts on failure)
 ```
 
 **Release and rollback.** Build every release with its version tag, so earlier images stay available:

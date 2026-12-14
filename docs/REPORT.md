@@ -161,7 +161,7 @@ pessimistic P, in hours) for a solo developer *without* AI assistance, combined 
 | B4 | Working production build, relative API URL | Must | 1 | 2 | 4 | 2.2 | ≈ 2 min | D1, D2, D9 |
 | B5 | Frontend refactor (reducer, memo, dedupe, bugs) | Should | 3 | 6 | 10 | 6.2 | ≈ 2 min | D8, D10–D13 |
 | B6 | Static asset optimisation, dead files | Could | 0.5 | 1 | 2 | 1.1 | ≈ 1 min | D14 |
-| B7 | Frontend unit/component tests | Should | 2 | 4 | 6 | 4.0 | ≈ 2 min | — |
+| B7 | Frontend unit/component tests | Should | 2 | 4 | 6 | 4.0 | ≈ 1.5 min | — |
 | B8 | Docker, nginx, Compose, backup/restore | Must | 2 | 4 | 8 | 4.3 | ≈ 4 min | D2 |
 | B9 | CI pipeline | Must | 1 | 2 | 4 | 2.2 | ≈ 2 min | — |
 | B10 | Benchmarks, evaluation, charts | Must | 2 | 4 | 8 | 4.3 | ≈ 30 min | — |
@@ -200,12 +200,12 @@ messages (e.g. the React Router 8 decision). Versions follow SemVer; `CHANGELOG.
 | ID | Risk | P | I | Mitigation | Outcome |
 |---|---|---|---|---|---|
 | R1 | Major upgrades (Vite 8, React Router 8, ESLint 10) break the app | M | H | upgrade on a branch; build, unit and e2e tests; fall back to latest minor | RR 8 removed `react-router-dom` → one import change; no fallback needed |
-| R2 | Backend migration changes API behaviour | M | H | black-box contract tests written against legacy first | 12/12 pass on both |
+| R2 | Backend migration changes API behaviour | M | H | black-box contract tests written against legacy first | 15/15 pass on both |
 | R3 | Users cannot log in after replacing `crypto-js` | L | H | compare digests of both libraries incl. non-ASCII input; unit test with the legacy value | identical |
 | R4 | New framework is slower | M | M | benchmark before/after, same machine, back to back | trade-off found and documented (6.2) |
 | R5 | Strict CSP breaks features (confetti, charts, sounds) | M | M | e2e tests fail on any CSP violation | none |
 | R6 | Deadline overrun | M | H | MoSCoW; Could/Should items droppable | all items done |
-| R7 | AI-generated code wrong or not understood | M | H | tests at every level, benchmarks, independent review, author review, small diffs | 3 wrong assumptions caught by measurement (6.2, 6.6); review found 3 bugs (6.7) |
+| R7 | AI-generated code wrong or not understood | M | H | tests at every level, benchmarks, independent review, author review, small diffs | 3 wrong assumptions caught by measurement (6.2, 6.6); review findings fixed (6.7) |
 | R8 | Secrets committed | L | H | key generated at runtime and stored in the data volume; `.env` ignored | none committed |
 | R9 | Benchmark results distorted by the environment | M | M | scripted runs, legacy and new back to back | one distorted run found and repeated (6.6) |
 
@@ -346,7 +346,8 @@ backend through Docker's DNS every 2 s, so recreating the backend (as a restore 
 Two configuration pitfalls worth recording: nginx does not inherit `add_header` into a `location` that sets its own
 headers (security headers therefore live in a snippet included in every location), and `always` on a cache header also
 caches error responses. `scripts/backup.sh` takes an online SQLite backup (mode 600, unique names); `scripts/restore.sh`
-validates the file, takes a safety backup, restores as the app user and waits until the API answers through nginx.
+checks the file's integrity and schema before touching anything, aborts if the safety backup fails, restores as the app
+user, waits until the API answers through nginx and puts the safety backup back if it does not.
 
 ## 5.5 Testing
 
@@ -410,8 +411,8 @@ continuous, which is why Dependabot was configured.
 ## 6.2 Performance
 
 All measurements: `bench/run_all.sh` (legacy from the `v1.0-legacy` tag, then v2), one final run, same machine, back to
-back. Earlier runs with the same methods showed the same picture, with individual values up to about 25 % apart
-(e.g. legacy, 500 transactions: 8.8 vs 11.1 ms; the randomly chosen sounds change step 3 of the network session).
+back. Earlier runs with the same methods (superseded, not kept) showed the same picture, with individual values up to
+about 25 % apart; the randomly chosen sounds also change step 3 of the network session from run to run.
 
 ![](img/render-keystroke.png){width=72%}
 
@@ -504,7 +505,7 @@ passes. **Rollback triggers:** smoke test fails; errors in the logs; a data prob
 **Rehearsal** (`docs/evidence/rollback-rehearsal.log`, script alongside): deploy 2.0.0; create a user with data;
 restart the backend, then `docker compose down` and `up` — data and login survive both; back up; deploy a deliberately
 broken 2.0.1 (nginx forwards `/api` to a wrong port). Both containers reported *healthy*, but the smoke test failed at
-`/api/health`; rolling back to the 2.0.0 images took 12.0 s without a rebuild; the smoke test passed and the user's
+`/api/health`; rolling back to the 2.0.0 images took 12.6 s without a rebuild; the smoke test passed and the user's
 data and token were intact. Finally a simulated data problem (wrong data saved) was undone with `restore.sh`.
 Lesson: container health checks alone would have shipped the broken release — the end-to-end smoke test is the real
 release gate. A rollback to v1.0-legacy is possible (`git checkout v1.0-legacy`) but brings back the defects; the data
@@ -549,7 +550,12 @@ Two of my fixes introduced new problems, caught by checking the fixes as hard as
 base image turned out to lag behind and carried four critical nginx vulnerabilities (Trivy) — replaced by the official
 image run as a non-root user; and the new safety backup in `restore.sh` could overwrite the very file being restored
 when both were made within the same second — caught by a restore test with a fresh user, fixed with unique names.
-A second, smaller review round checked the fixes.
+A second, smaller review round (one code and one documentation reviewer) confirmed all fixes and found two more defects,
+both in `restore.sh`: a failing safety backup did not stop the restore, and the validation only checked the file
+header, so a corrupt file could replace the database with no way back. Both were fixed (integrity and schema check
+before any change, abort without a safety copy, automatic revert if the restored database does not come up) and tested
+in six scenarios: normal restore, corrupt file, foreign SQLite file, backend stopped, relative path, forced failure
+with automatic revert. The documentation reviewer's remaining corrections were applied.
 
 # 7. Conclusions
 
