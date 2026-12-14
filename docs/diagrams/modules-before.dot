@@ -1,0 +1,21 @@
+digraph deps { graph [rankdir=LR, label="frontend modules: legacy", labelloc=t, fontname="DejaVu Sans", fontsize=12, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#f5f5f5", color="#999999", fontname="DejaVu Sans", fontsize=10];
+  edge [color="#888888", arrowsize=0.6];
+  "App" -> "context/DataContext";
+  "App" -> "components/Header";
+  "App" -> "pages/Login";
+  "App" -> "pages/Register";
+  "App" -> "pages/Dashboard";
+  "App" -> "pages/Stats";
+  "App" -> "pages/Settings";
+  "main" -> "context/DataContext";
+  "main" -> "App";
+  "pages/Settings" -> "context/DataContext";
+  "pages/Login" -> "context/DataContext";
+  "pages/Stats" -> "context/DataContext";
+  "pages/Register" -> "context/DataContext";
+  "pages/Dashboard" -> "context/DataContext";
+  "pages/Dashboard" -> "components/TransactionCard";
+  "context/DataContext" -> "api";
+  "components/Header" -> "context/DataContext";
+}

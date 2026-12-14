@@ -1,0 +1,15 @@
+digraph before {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, nodesep=0.5, ranksep=0.7, pad=0.2, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fillcolor="#f5f5f5", color="#999999", fontname="DejaVu Sans", fontsize=11];
+  edge  [color="#666666", fontname="DejaVu Sans", fontsize=9, fontcolor="#444444"];
+
+  subgraph cluster_browser { label="Browser"; color="#cccccc"; style=rounded;
+    spa [label="React SPA\n(dev build, StrictMode)\nSHA-256 via crypto-js\ntoken in localStorage"]; }
+  vite [label="Vite dev server :5173\nserves /src/* unbundled\nCache-Control: no-cache", fillcolor="#fdebe1", color="#f47230"];
+  subgraph cluster_backend { label="python server.py :8000 (localhost only)"; color="#f47230"; style="rounded";
+    http [label="http.server\nsingle thread, HTTP/1.0\nCORS: *\nprints passwords", fillcolor="#fdebe1", color="#f47230"];
+    mem  [label="users = {}\n(in memory, lost on restart)\nSECRET_KEY random per start", shape=cylinder, fillcolor="#fdebe1", color="#f47230"]; }
+  spa -> vite [label="HTML, JS modules,\nimages, sounds"];
+  spa -> http [label="fetch http://localhost:8000\n/register /login /data"];
+  http -> mem;
+}
