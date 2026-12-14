@@ -1,4 +1,5 @@
-import SHA256 from 'crypto-js/sha256';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 
 export const BASE_URL = 'http://localhost:8000';
 
@@ -10,7 +11,7 @@ async function request(path, opts = {}) {
 }
 
 export function register({ email, password }) {
-  password = SHA256(password).toString();
+  password = bytesToHex(sha256(utf8ToBytes(password)));
   return request('/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -19,7 +20,7 @@ export function register({ email, password }) {
 }
 
 export function login({ email, password }) {
-  password = SHA256(password).toString();
+  password = bytesToHex(sha256(utf8ToBytes(password)));
   return request('/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

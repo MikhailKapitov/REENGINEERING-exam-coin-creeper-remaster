@@ -1,4 +1,4 @@
-import React, { createContext, useReducer, useEffect, useContext, useRef } from 'react';
+import { createContext, useReducer, useEffect, useContext, useRef } from 'react';
 import { loadData, saveData, login as apiLogin, register as apiRegister } from '../api';
 
 const StateContext = createContext();

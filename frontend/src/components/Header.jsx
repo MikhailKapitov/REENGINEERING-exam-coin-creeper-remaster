@@ -1,5 +1,4 @@
-import React from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router';
 import { useDataState } from '../context/DataContext';
 
 export default function Header() {

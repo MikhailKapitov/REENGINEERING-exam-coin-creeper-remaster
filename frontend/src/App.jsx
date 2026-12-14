@@ -1,5 +1,4 @@
-import React from 'react';
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet } from 'react-router';
 import { useDataState } from './context/DataContext';
 import Header from './components/Header';
 import Login from './pages/Login';
