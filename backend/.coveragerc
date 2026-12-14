@@ -1,0 +1,5 @@
+[run]
+source = app
+patch = subprocess
+parallel = true
+sigterm = true

@@ -23,3 +23,11 @@ backend/.idea
 *.njsproj
 *.sln
 *.sw?
+
+# Python / tooling
+__pycache__/
+.venv/
+.coverage
+.coverage.*
+backend/data/
+.env
