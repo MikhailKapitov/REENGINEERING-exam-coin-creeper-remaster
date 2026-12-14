@@ -14,7 +14,8 @@ for h in Content-Security-Policy X-Frame-Options X-Content-Type-Options; do
   grep -qi "^$h:" <<<"$headers" || fail "missing header $h"
 done; ok "security headers present"
 grep -qi '^cache-control: no-cache' <<<"$headers" || fail "index.html cache policy"
-asset=$(curl -s "$BASE/" | grep -oE '/assets/[^"]+\.js' | head -1)
+asset=$(curl -s "$BASE/" | grep -oE '/assets/[^"]+\.js' | head -1 || true)
+[ -n "$asset" ] || fail "no /assets/*.js referenced by index.html"
 curl -sI "$BASE$asset" | grep -qi 'cache-control: .*immutable' || fail "asset cache policy"; ok "caching: index no-cache, assets immutable"
 
 email="smoke-$RANDOM$RANDOM@test.local"

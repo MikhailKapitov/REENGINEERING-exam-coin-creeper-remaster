@@ -8,8 +8,13 @@ RUN npm run build
 
 # 2) serve it with nginx, which also proxies /api to the backend
 FROM nginx:1.30-alpine
+# security fixes for Alpine packages released after the base image was built (checked by Trivy in CI)
+RUN apk upgrade --no-cache
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 80
-HEALTHCHECK --interval=10s --timeout=3s --retries=3 CMD wget -qO /dev/null http://127.0.0.1/healthz || exit 1
+# run as the unprivileged nginx user (port 8080, pid and temp files in /tmp)
+USER nginx
+EXPOSE 8080
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 CMD wget -qO /dev/null http://127.0.0.1:8080/healthz || exit 1

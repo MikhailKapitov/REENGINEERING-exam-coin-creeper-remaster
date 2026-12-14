@@ -6,6 +6,7 @@ usage: python bench/summary.py
 
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,8 +17,11 @@ def static(version):
     d = RES / version
     audit = json.load(open(d / "npm-audit.json"))["metadata"]["vulnerabilities"]
     outdated = json.load(open(d / "npm-outdated.json"))
-    pkg_dir = {"legacy": Path("/tmp/coin-creeper-legacy"), "new": ROOT}[version]
-    pkg = json.load(open(pkg_dir / "frontend" / "package.json"))
+    if version == "legacy":
+        pkg = json.loads(subprocess.run(["git", "-C", str(ROOT), "show", "v1.0-legacy:frontend/package.json"],
+                                        capture_output=True, text=True, check=True).stdout)
+    else:
+        pkg = json.load(open(ROOT / "frontend" / "package.json"))
     direct = len(pkg.get("dependencies", {})) + len(pkg.get("devDependencies", {}))
     eslint = json.load(open(d / "eslint.json"))
     jscpd = json.load(open(d / "jscpd.json"))["statistics"]["total"]
@@ -39,11 +43,26 @@ def static(version):
     }
 
 
+def ci_evidence():
+    """Test counts and coverage from the local CI run log (docs/evidence/ci-local.log)."""
+    log = (ROOT / "docs" / "evidence" / "ci-local.log").read_text()
+    part = dict(re.findall(r"^=== (.+?) ===\n(.*?)(?=^=== |\Z)", log, re.S | re.M))
+    backend, frontend, e2e = part["backend: tests"], part["frontend: tests"], part["stack: e2e UI tests"]
+    return {
+        "backend": int(re.search(r"(\d+) passed", backend).group(1)),
+        "backend_cov": int(re.search(r"^TOTAL.*?(\d+)%", backend, re.M).group(1)),
+        "frontend": int(re.search(r"Tests\s+(\d+) passed", frontend).group(1)),
+        "frontend_cov": round(float(re.search(r"Lines\s*:\s*([\d.]+)%", frontend).group(1))),
+        "e2e": int(re.search(r"(\d+) passed", e2e).group(1)),
+    }
+
+
 def network(version):
     return json.load(open(RES / f"network-{version}.json"))
 
 
 L, N = static("legacy"), static("new")
+T = ci_evidence()
 NL, NN = network("legacy"), network("new")
 first = lambda n: f"{n['1_first_visit_login']['kbytes']:,.0f} KB / {n['1_first_visit_login']['requests']} requests"  # noqa: E731
 repeat = lambda n: f"{n['4_repeat_visit']['kbytes']:,.0f} KB / {n['4_repeat_visit']['requests']} requests"  # noqa: E731
@@ -57,8 +76,9 @@ ROWS = [
     ["Backend complexity: max / mean (radon CC)", L["cc"], N["cc"]],
     ["Backend maintainability index (per module)", L["mi"], N["mi"]],
     ["Non-blank lines: frontend / backend", L["loc"], N["loc"]],
-    ["Automated tests", "0", "46 (23 backend, 20 frontend, 3 e2e)"],
-    ["Line coverage: backend / frontend", "–", "99 % / 52 %"],
+    ["Automated tests", "0", f"{T['backend'] + T['frontend'] + T['e2e']} ({T['backend']} backend, "
+                              f"{T['frontend']} frontend, {T['e2e']} e2e)"],
+    ["Line coverage: backend / frontend", "–", f"{T['backend_cov']} % / {T['frontend_cov']} %"],
     ["Main JS bundle (production build)", L["js"] + "¹", N["js"]],
     ["First visit, login page²", first(NL), first(NN)],
     ["Repeat visit (reload)²", repeat(NL), repeat(NN)],

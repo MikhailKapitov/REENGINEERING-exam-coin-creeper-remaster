@@ -9,22 +9,31 @@ on:
 permissions:
   contents: read
 
+# a newer push to the same branch cancels the run in progress
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements-dev.txt }
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: "backend/requirements*.txt" }
       - run: pip install -r requirements-dev.txt
       - name: Tests (contract + legacy-defect regression + unit) with coverage
         run: pytest --cov=app --cov-report=term
+      - name: Static security analysis (Bandit)
+        run: bandit -r app -q
       - name: Dependency vulnerability audit
         run: pip-audit -r requirements.txt
 
   frontend:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     defaults: { run: { working-directory: frontend } }
     steps:
       - uses: actions/checkout@v5
@@ -32,7 +41,7 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
       - run: npm ci
       - run: npm run lint
-      - run: npm test
+      - run: npm run test:coverage
       - run: npm run build
       - name: Dependency vulnerability audit
         run: npm audit --audit-level=high
@@ -40,10 +49,17 @@ jobs:
   stack:
     needs: [backend, frontend]
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - name: Build and start (waits for health checks)
         run: docker compose up -d --build --wait
+      - name: Image vulnerability scan (Trivy; fixable HIGH/CRITICAL fail the build)
+        run: |
+          for image in coin-creeper-backend coin-creeper-web; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image \
+              --quiet --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$image:latest"
+          done
       - name: Smoke test
         run: scripts/smoke.sh http://localhost:8080
       - uses: actions/setup-python@v6
@@ -63,6 +79,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [stack]
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions: { contents: read, packages: write }
     steps:
       - uses: actions/checkout@v5
