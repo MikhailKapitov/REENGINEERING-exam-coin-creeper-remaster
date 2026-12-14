@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router';
-import { useDataState } from '../context/DataContext';
+import { useDataState } from '../context/data';
 import logo from '../images/Chicken Jockey.png';
 
 export default function Header() {

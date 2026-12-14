@@ -1,89 +1,37 @@
-import { useState } from 'react';
-import { useDataState, useDataDispatch } from '../context/DataContext';
+import { useCallback, useMemo, useState } from 'react';
+import { useDataState, useDataDispatch } from '../context/data';
 import TransactionCard from '../components/TransactionCard';
-import { v4 as uuidv4 } from 'uuid';
+import DateFilter from '../components/DateFilter';
 import { moneyBlast } from '../effects';
+import { NO_FILTER, filterByDate, newTransaction } from '../utils';
 import emerald from '../images/emerald-Photoroom.png';
 
 export default function Dashboard() {
-
   const { balance, transactions, tags } = useDataState();
   const dispatch = useDataDispatch();
+  const [filter, setFilter] = useState(NO_FILTER);
+  const visible = useMemo(() => filterByDate(transactions, filter), [transactions, filter]);
 
-  const [start, setStart] = useState('');
-  const [end, setEnd] = useState('');
-  const [filterOn, setFilterOn] = useState(false);
-
-  const filtered = filterOn
-    ? transactions.filter(txn => {
-        if (start && txn.date < start) return false;
-        if (end   && txn.date > end)   return false;
-        return true;
-      })
-    : transactions;
-
-  const recalc = txns => txns.reduce((sum, t) => sum + t.amount, 0);
-
-  const addTxn = () => {
-    const newTxn = {
-      id: uuidv4(),
-      name: '',
-      amount: 0,
-      description: '',
-      tag: 'other',
-      date: new Date().toISOString().slice(0,16),
-    };
-    const txns = [newTxn, ...transactions];
-    dispatch({ type: 'UPDATE_ALL', data: { transactions: txns, balance: recalc(txns) } });
-  };
-
-  const updateTxn = updated => {
-    const txns = transactions.map(t => t.id === updated.id ? updated : t);
-    dispatch({ type: 'UPDATE_ALL', data: { transactions: txns, balance: recalc(txns) } });
-  };
-
-  const deleteTxn = (id, event) => {
+  // Stable callbacks (they only depend on dispatch), so the memoized cards
+  // that did not change are not re-rendered on every keystroke.
+  const updateTxn = useCallback(txn => dispatch({ type: 'UPDATE_TXN', txn }), [dispatch]);
+  const deleteTxn = useCallback((id, event) => {
     moneyBlast(event);
-    const txns = transactions.filter(t => t.id !== id);
-    dispatch({ type: 'UPDATE_ALL', data: { transactions: txns, balance: recalc(txns) } });
-  };
+    dispatch({ type: 'DELETE_TXN', id });
+  }, [dispatch]);
 
   return (
     <div id="content-wrapper">
       <div className="balance-display-wrapper">
         <div id="balance-display">{balance.toFixed(2)} <img src={emerald} alt="coin" style={{ width: '3rem', verticalAlign: 'middle' }} /></div>
-        <button id="add-transaction-button" onClick={addTxn}>+</button>
+        <button id="add-transaction-button" onClick={() => dispatch({ type: 'ADD_TXN', txn: newTransaction() })}>+</button>
       </div>
 
-      <div className="filter-wrapper">
-        <input
-          type="datetime-local"
-          value={start}
-          onChange={e => setStart(e.target.value)}
-        />
-        <input
-          type="datetime-local"
-          value={end}
-          onChange={e => setEnd(e.target.value)}
-        />
-        <button
-          onClick={() => setFilterOn(on => !on)}
-          style={{ fontSize: '1.2rem' }}
-          aria-label={filterOn ? 'Turn filter off' : 'Turn filter on'}
-        >
-          {filterOn ? '✓' : '✕'}
-        </button>
-      </div>
+      <DateFilter value={filter} onChange={setFilter} />
 
       <div id="transaction-list">
-        {filtered.map(txn => (
-          <TransactionCard
-            key={txn.id}
-            txn={txn}
-            tags={tags}
-            onUpdate={updateTxn}
-            onDelete={deleteTxn}
-          />
+        {visible.map(txn => (
+          <TransactionCard key={txn.id} txn={txn} tags={tags} onUpdate={updateTxn} onDelete={deleteTxn} />
         ))}
       </div>
     </div>

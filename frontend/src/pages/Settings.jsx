@@ -1,18 +1,17 @@
 import { useState } from 'react';
-import { useDataState, useDataDispatch } from '../context/DataContext';
+import { useDataState, useDataDispatch } from '../context/data';
 import { v4 as uuidv4 } from 'uuid';
 import { fireworkBlastEffect } from '../effects';
 
 export default function Settings() {
-
-  const { tags, transactions } = useDataState();
+  const { tags } = useDataState();
   const dispatch = useDataDispatch();
   const [newTag, setNewTag] = useState('');
 
   const addTag = e => {
     e.preventDefault();
-    const nt = { id: uuidv4(), name: newTag };
-    dispatch({ type: 'UPDATE_ALL', data: { tags: [...tags, nt] } });
+    const name = newTag.trim();
+    if (name) dispatch({ type: 'ADD_TAG', tag: { id: uuidv4(), name } });
     setNewTag('');
   };
 
@@ -22,16 +21,7 @@ export default function Settings() {
       return;
     }
     fireworkBlastEffect(event);
-    const updatedTransactions = transactions.map(txn => 
-      txn.tag === id ? { ...txn, tag: 'other' } : txn
-    );
-    dispatch({ 
-      type: 'UPDATE_ALL', 
-      data: { 
-        tags: tags.filter(t => t.id !== id),
-        transactions: updatedTransactions,
-      } 
-    });
+    dispatch({ type: 'DELETE_TAG', id });
   };
 
   return (

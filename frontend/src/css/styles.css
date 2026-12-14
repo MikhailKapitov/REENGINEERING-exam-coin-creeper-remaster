@@ -622,3 +622,9 @@ h2 {
     justify-content: space-between;
   }
 }
+.error-banner {
+  background: #c0392b;
+  color: #fff;
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
