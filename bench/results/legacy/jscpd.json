@@ -1,0 +1,797 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-14T16:13:32.107Z",
+    "formats": {
+      "python": {
+        "sources": {
+          "backend/server.py": {
+            "lines": 151,
+            "tokens": 1505,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 24,
+            "duplicatedTokens": 292,
+            "percentage": 15.89,
+            "percentageTokens": 19.4,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 151,
+          "tokens": 1505,
+          "sources": 1,
+          "clones": 1,
+          "duplicatedLines": 12,
+          "duplicatedTokens": 146,
+          "percentage": 7.95,
+          "percentageTokens": 9.7,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "javascript": {
+        "sources": {
+          "frontend/src/pages/Stats.jsx": {
+            "lines": 31,
+            "tokens": 275,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 26,
+            "duplicatedTokens": 195,
+            "percentage": 83.87,
+            "percentageTokens": 70.91,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Settings.jsx": {
+            "lines": 15,
+            "tokens": 180,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Register.jsx": {
+            "lines": 14,
+            "tokens": 158,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 13,
+            "duplicatedTokens": 158,
+            "percentage": 92.86,
+            "percentageTokens": 100,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Login.jsx": {
+            "lines": 14,
+            "tokens": 158,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 13,
+            "duplicatedTokens": 158,
+            "percentage": 92.86,
+            "percentageTokens": 100,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Dashboard.jsx": {
+            "lines": 32,
+            "tokens": 257,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 26,
+            "duplicatedTokens": 195,
+            "percentage": 81.25,
+            "percentageTokens": 75.88,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/context/DataContext.jsx": {
+            "lines": 2,
+            "tokens": 24,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/TransactionCard.jsx": {
+            "lines": 40,
+            "tokens": 363,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/Header.jsx": {
+            "lines": 1,
+            "tokens": 14,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/api.js": {
+            "lines": 46,
+            "tokens": 429,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/App.jsx": {
+            "lines": 11,
+            "tokens": 169,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 206,
+          "tokens": 2027,
+          "sources": 10,
+          "clones": 2,
+          "duplicatedLines": 39,
+          "duplicatedTokens": 353,
+          "percentage": 18.93,
+          "percentageTokens": 17.41,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "jsx": {
+        "sources": {
+          "frontend/src/pages/Stats.jsx": {
+            "lines": 115,
+            "tokens": 992,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 28,
+            "duplicatedTokens": 230,
+            "percentage": 24.35,
+            "percentageTokens": 23.19,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Settings.jsx": {
+            "lines": 89,
+            "tokens": 979,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Register.jsx": {
+            "lines": 46,
+            "tokens": 470,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 341,
+            "percentage": 69.57,
+            "percentageTokens": 72.55,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Login.jsx": {
+            "lines": 46,
+            "tokens": 470,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 32,
+            "duplicatedTokens": 341,
+            "percentage": 69.57,
+            "percentageTokens": 72.55,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Dashboard.jsx": {
+            "lines": 138,
+            "tokens": 1608,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 28,
+            "duplicatedTokens": 230,
+            "percentage": 20.29,
+            "percentageTokens": 14.3,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/context/DataContext.jsx": {
+            "lines": 120,
+            "tokens": 1293,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/TransactionCard.jsx": {
+            "lines": 55,
+            "tokens": 461,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/Header.jsx": {
+            "lines": 36,
+            "tokens": 366,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/main.jsx": {
+            "lines": 16,
+            "tokens": 113,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/App.jsx": {
+            "lines": 35,
+            "tokens": 384,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 696,
+          "tokens": 7136,
+          "sources": 10,
+          "clones": 5,
+          "duplicatedLines": 60,
+          "duplicatedTokens": 571,
+          "percentage": 8.62,
+          "percentageTokens": 8,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "markup": {
+        "sources": {
+          "frontend/src/fonts/minecraft_rus_regular.svg": {
+            "lines": 842,
+            "tokens": 10653,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 842,
+          "tokens": 10653,
+          "sources": 1,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "css": {
+        "sources": {
+          "frontend/src/css/styles.css": {
+            "lines": 623,
+            "tokens": 4126,
+            "sources": 1,
+            "clones": 6,
+            "duplicatedLines": 56,
+            "duplicatedTokens": 466,
+            "percentage": 8.99,
+            "percentageTokens": 11.29,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/index.css": {
+            "lines": 68,
+            "tokens": 388,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/App.css": {
+            "lines": 42,
+            "tokens": 235,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 733,
+          "tokens": 4749,
+          "sources": 3,
+          "clones": 3,
+          "duplicatedLines": 28,
+          "duplicatedTokens": 233,
+          "percentage": 3.82,
+          "percentageTokens": 4.91,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 2628,
+      "tokens": 26070,
+      "sources": 25,
+      "clones": 11,
+      "duplicatedLines": 139,
+      "duplicatedTokens": 1303,
+      "percentage": 5.29,
+      "percentageTokens": 5,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "python",
+      "lines": 13,
+      "fragment": "self.path == '/data':\n            auth = self.headers.get('Authorization', '')\n            if not auth.startswith(\"Bearer \"):\n                self._set_headers(401)\n                self.wfile.write(json.dumps({\"error\": \"No token\"}).encode())\n                return\n            token = auth.split(\" \", 1)[1]\n            email = parse_token(token)\n            if not email:\n                self._set_headers(401)\n                self.wfile.write(json.dumps({\"error\": \"Invalid token\"}).encode())\n                return\n            self",
+      "tokens": 146,
+      "firstFile": {
+        "name": "backend/server.py",
+        "start": 128,
+        "end": 140,
+        "startLoc": {
+          "line": 128,
+          "column": 12,
+          "position": 1242
+        },
+        "endLoc": {
+          "line": 140,
+          "column": 17,
+          "position": 1388
+        }
+      },
+      "secondFile": {
+        "name": "backend/server.py",
+        "start": 106,
+        "end": 119,
+        "startLoc": {
+          "line": 106,
+          "column": 14,
+          "position": 1001
+        },
+        "endLoc": {
+          "line": 119,
+          "column": 18,
+          "position": 1148
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 14,
+      "fragment": "={{ display: 'block' }}>\n      <div className=\"modal-content\">\n        <h2>Login</h2>\n        {error && <p style={{ color: 'red' }}>{error}</p>}\n        <form onSubmit={submit}>\n          <label>Email</label>\n          <input\n            type=\"email\" required\n            value={email} onChange={e => setEmail(e.target.value)}\n          />\n          <label>Password</label>\n          <input\n            type=\"password\" required\n            value={password} onChange={e => setPassword(e.target.value)}",
+      "tokens": 158,
+      "firstFile": {
+        "name": "frontend/src/pages/Login.jsx",
+        "start": 23,
+        "end": 36,
+        "startLoc": {
+          "line": 23,
+          "column": 33,
+          "position": 236
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 73,
+          "position": 394
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/pages/Register.jsx",
+        "start": 23,
+        "end": 36,
+        "startLoc": {
+          "line": 23,
+          "column": 33,
+          "position": 236
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 73,
+          "position": 394
+        }
+      }
+    },
+    {
+      "format": "jsx",
+      "lines": 10,
+      "fragment": "} = useDataState();\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const [error, setError] = useState('');\n  const nav = useNavigate();\n\n  const submit = async e => {\n    e.preventDefault();\n    try {\n      await login",
+      "tokens": 107,
+      "firstFile": {
+        "name": "frontend/src/pages/Login.jsx",
+        "start": 6,
+        "end": 15,
+        "startLoc": {
+          "line": 6,
+          "column": 17,
+          "position": 65
+        },
+        "endLoc": {
+          "line": 15,
+          "column": 18,
+          "position": 172
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/pages/Register.jsx",
+        "start": 6,
+        "end": 15,
+        "startLoc": {
+          "line": 6,
+          "column": 20,
+          "position": 65
+        },
+        "endLoc": {
+          "line": 15,
+          "column": 21,
+          "position": 172
+        }
+      }
+    },
+    {
+      "format": "jsx",
+      "lines": 11,
+      "fragment": "({ email, password });\n      nav('/dashboard');\n    } catch (err) {\n      setError(err.message);\n    }\n  };\n\n  return (\n    <div className=\"modal\" style={{ display: 'block' }}>\n      <div className=\"modal-content\">\n        <h2>Login",
+      "tokens": 90,
+      "firstFile": {
+        "name": "frontend/src/pages/Login.jsx",
+        "start": 15,
+        "end": 25,
+        "startLoc": {
+          "line": 15,
+          "column": 18,
+          "position": 173
+        },
+        "endLoc": {
+          "line": 25,
+          "column": 18,
+          "position": 263
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/pages/Register.jsx",
+        "start": 15,
+        "end": 25,
+        "startLoc": {
+          "line": 15,
+          "column": 21,
+          "position": 173
+        },
+        "endLoc": {
+          "line": 25,
+          "column": 25,
+          "position": 263
+        }
+      }
+    },
+    {
+      "format": "jsx",
+      "lines": 14,
+      "fragment": "</h2>\n        {error && <p style={{ color: 'red' }}>{error}</p>}\n        <form onSubmit={submit}>\n          <label>Email</label>\n          <input\n            type=\"email\" required\n            value={email} onChange={e => setEmail(e.target.value)}\n          />\n          <label>Password</label>\n          <input\n            type=\"password\" required\n            value={password} onChange={e => setPassword(e.target.value)}\n          />\n          <button type=\"submit\">Log",
+      "tokens": 144,
+      "firstFile": {
+        "name": "frontend/src/pages/Login.jsx",
+        "start": 25,
+        "end": 38,
+        "startLoc": {
+          "line": 25,
+          "column": 18,
+          "position": 264
+        },
+        "endLoc": {
+          "line": 38,
+          "column": 36,
+          "position": 408
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/pages/Register.jsx",
+        "start": 25,
+        "end": 38,
+        "startLoc": {
+          "line": 25,
+          "column": 25,
+          "position": 264
+        },
+        "endLoc": {
+          "line": 38,
+          "column": 41,
+          "position": 408
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 27,
+      "fragment": "}>+</button>\n      </div>\n\n      <div className=\"filter-wrapper\">\n        <input\n          type=\"datetime-local\"\n          value={start}\n          onChange={e => setStart(e.target.value)}\n        />\n        <input\n          type=\"datetime-local\"\n          value={end}\n          onChange={e => setEnd(e.target.value)}\n        />\n        <button\n          onClick={() => setFilterOn(on => !on)}\n          style={{ fontSize: '1.2rem' }}\n          aria-label={filterOn ? 'Turn filter off' : 'Turn filter on'}\n        >\n          {filterOn ? '✓' : '✕'}\n        </button>\n      </div>\n\n      <div id=\"transaction-list\">\n        {filtered.map(txn => (\n          <TransactionCard\n            key={txn",
+      "tokens": 195,
+      "firstFile": {
+        "name": "frontend/src/pages/Dashboard.jsx",
+        "start": 102,
+        "end": 128,
+        "startLoc": {
+          "line": 102,
+          "column": 60,
+          "position": 1363
+        },
+        "endLoc": {
+          "line": 128,
+          "column": 21,
+          "position": 1558
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/pages/Stats.jsx",
+        "start": 83,
+        "end": 103,
+        "startLoc": {
+          "line": 83,
+          "column": 66,
+          "position": 736
+        },
+        "endLoc": {
+          "line": 103,
+          "column": 45,
+          "position": 893
+        }
+      }
+    },
+    {
+      "format": "jsx",
+      "lines": 9,
+      "fragment": "const filtered = filterOn\n    ? transactions.filter(txn => {\n        if (start && txn.date < start) return false;\n        if (end   && txn.date > end)   return false;\n        return true;\n      })\n    : transactions;\n\n  const",
+      "tokens": 83,
+      "firstFile": {
+        "name": "frontend/src/pages/Dashboard.jsx",
+        "start": 57,
+        "end": 65,
+        "startLoc": {
+          "line": 57,
+          "column": 3,
+          "position": 698
+        },
+        "endLoc": {
+          "line": 65,
+          "column": 8,
+          "position": 781
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/pages/Stats.jsx",
+        "start": 18,
+        "end": 26,
+        "startLoc": {
+          "line": 18,
+          "column": 3,
+          "position": 181
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 26,
+          "position": 264
+        }
+      }
+    },
+    {
+      "format": "jsx",
+      "lines": 21,
+      "fragment": ">\n        <input\n          type=\"datetime-local\"\n          value={start}\n          onChange={e => setStart(e.target.value)}\n        />\n        <input\n          type=\"datetime-local\"\n          value={end}\n          onChange={e => setEnd(e.target.value)}\n        />\n        <button\n          onClick={() => setFilterOn(on => !on)}\n          style={{ fontSize: '1.2rem' }}\n          aria-label={filterOn ? 'Turn filter off' : 'Turn filter on'}\n        >\n          {filterOn ? '✓' : '✕'}\n        </button>\n      </div>\n\n      <div id",
+      "tokens": 147,
+      "firstFile": {
+        "name": "frontend/src/pages/Dashboard.jsx",
+        "start": 105,
+        "end": 125,
+        "startLoc": {
+          "line": 105,
+          "column": 38,
+          "position": 1385
+        },
+        "endLoc": {
+          "line": 125,
+          "column": 14,
+          "position": 1532
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/pages/Stats.jsx",
+        "start": 83,
+        "end": 103,
+        "startLoc": {
+          "line": 83,
+          "column": 67,
+          "position": 737
+        },
+        "endLoc": {
+          "line": 103,
+          "column": 21,
+          "position": 884
+        }
+      }
+    },
+    {
+      "format": "css",
+      "lines": 10,
+      "fragment": ";\n    color: white;\n    border: 2px solid #1a252f;\n    border-radius: 4px;\n    cursor: pointer;\n    font-weight: bold;\n    text-transform: uppercase;\n    box-shadow: 0 2px 0 #1a252f;\n    transition: all 0.2s;\n    font-size",
+      "tokens": 75,
+      "firstFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 258,
+        "end": 267,
+        "startLoc": {
+          "line": 258,
+          "column": 30,
+          "position": 1803
+        },
+        "endLoc": {
+          "line": 267,
+          "column": 14,
+          "position": 1878
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 152,
+        "end": 161,
+        "startLoc": {
+          "line": 152,
+          "column": 30,
+          "position": 1078
+        },
+        "endLoc": {
+          "line": 161,
+          "column": 16,
+          "position": 1153
+        }
+      }
+    },
+    {
+      "format": "css",
+      "lines": 10,
+      "fragment": ";\n    color: white;\n    border: 2px solid #1a252f;\n    border-radius: 4px;\n    cursor: pointer;\n    font-weight: bold;\n    text-transform: uppercase;\n    box-shadow: 0 2px 0 #1a252f;\n    transition: all 0.2s;\n    margin-top",
+      "tokens": 75,
+      "firstFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 358,
+        "end": 367,
+        "startLoc": {
+          "line": 358,
+          "column": 30,
+          "position": 2485
+        },
+        "endLoc": {
+          "line": 367,
+          "column": 15,
+          "position": 2560
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 152,
+        "end": 161,
+        "startLoc": {
+          "line": 152,
+          "column": 30,
+          "position": 1078
+        },
+        "endLoc": {
+          "line": 161,
+          "column": 16,
+          "position": 1153
+        }
+      }
+    },
+    {
+      "format": "css",
+      "lines": 11,
+      "fragment": "rem;\n    background-color: #3498db;\n    color: white;\n    border: 2px solid #1a252f;\n    border-radius: 4px;\n    cursor: pointer;\n    font-weight: bold;\n    text-transform: uppercase;\n    box-shadow: 0 2px 0 #1a252f;\n    transition: all 0.2s;\n  }",
+      "tokens": 83,
+      "firstFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 382,
+        "end": 392,
+        "startLoc": {
+          "line": 382,
+          "column": 17,
+          "position": 2650
+        },
+        "endLoc": {
+          "line": 392,
+          "column": 4,
+          "position": 2733
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 151,
+        "end": 161,
+        "startLoc": {
+          "line": 151,
+          "column": 24,
+          "position": 1070
+        },
+        "endLoc": {
+          "line": 161,
+          "column": 16,
+          "position": 1153
+        }
+      }
+    }
+  ]
+}

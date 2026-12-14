@@ -1,0 +1,121 @@
+{
+  "@eslint/js": {
+    "current": "9.21.0",
+    "wanted": "9.39.5",
+    "latest": "10.0.1",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/@eslint/js"
+  },
+  "@types/react": {
+    "current": "19.0.10",
+    "wanted": "19.3.3",
+    "latest": "19.3.3",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/@types/react"
+  },
+  "@types/react-dom": {
+    "current": "19.0.4",
+    "wanted": "19.3.0",
+    "latest": "19.3.0",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/@types/react-dom"
+  },
+  "@vitejs/plugin-react": {
+    "current": "4.3.4",
+    "wanted": "4.7.0",
+    "latest": "6.3.1",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/@vitejs/plugin-react"
+  },
+  "canvas-confetti": {
+    "current": "1.9.3",
+    "wanted": "1.9.4",
+    "latest": "1.9.4",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/canvas-confetti"
+  },
+  "chart.js": {
+    "current": "4.4.9",
+    "wanted": "4.6.3",
+    "latest": "4.6.3",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/chart.js"
+  },
+  "eslint": {
+    "current": "9.21.0",
+    "wanted": "9.39.5",
+    "latest": "10.17.0",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/eslint"
+  },
+  "eslint-plugin-react": {
+    "current": "7.37.4",
+    "wanted": "7.37.5",
+    "latest": "7.37.5",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/eslint-plugin-react"
+  },
+  "eslint-plugin-react-hooks": {
+    "current": "5.1.0",
+    "wanted": "5.2.0",
+    "latest": "7.1.1",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/eslint-plugin-react-hooks"
+  },
+  "eslint-plugin-react-refresh": {
+    "current": "0.4.19",
+    "wanted": "0.4.26",
+    "latest": "0.5.8",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/eslint-plugin-react-refresh"
+  },
+  "globals": {
+    "current": "15.15.0",
+    "wanted": "15.15.0",
+    "latest": "17.15.0",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/globals"
+  },
+  "react": {
+    "current": "19.0.0",
+    "wanted": "19.3.1",
+    "latest": "19.3.1",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/react"
+  },
+  "react-chartjs-2": {
+    "current": "5.3.0",
+    "wanted": "5.3.1",
+    "latest": "6.0.0",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/react-chartjs-2"
+  },
+  "react-dom": {
+    "current": "19.0.0",
+    "wanted": "19.3.1",
+    "latest": "19.3.1",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/react-dom"
+  },
+  "react-router-dom": {
+    "current": "7.6.0",
+    "wanted": "7.18.7",
+    "latest": "7.18.7",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/react-router-dom"
+  },
+  "uuid": {
+    "current": "11.1.0",
+    "wanted": "11.1.1",
+    "latest": "14.0.3",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/uuid"
+  },
+  "vite": {
+    "current": "6.1.1",
+    "wanted": "6.4.6",
+    "latest": "8.4.3",
+    "dependent": "frontend",
+    "location": "frontend/node_modules/vite"
+  }
+}
