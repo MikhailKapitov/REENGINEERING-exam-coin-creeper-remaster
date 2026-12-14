@@ -1,5 +1,6 @@
 [run]
 source = app
+branch = true
 patch = subprocess
 parallel = true
 sigterm = true

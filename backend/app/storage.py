@@ -48,9 +48,9 @@ class Storage:
         return row[0] if row else None
 
     def set_data(self, email: str, data: dict) -> bool:
-        """Returns False if there is no such user."""
+        """Returns False if there is no such user; ValueError for NaN or Infinity (not JSON)."""
         with self._db() as db:
-            cur = db.execute("UPDATE users SET data = ? WHERE email = ?", (json.dumps(data), email))
+            cur = db.execute("UPDATE users SET data = ? WHERE email = ?", (json.dumps(data, allow_nan=False), email))
         return cur.rowcount == 1
 
     def secret_key(self) -> str:

@@ -22,7 +22,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-os.environ.setdefault("DATA_DIR", tempfile.mkdtemp(prefix="coin-creeper-test-"))  # for in-process imports
+# In-process imports of app.main must never touch a real data directory.
+os.environ["DATA_DIR"] = tempfile.mkdtemp(prefix="coin-creeper-test-")
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 
 

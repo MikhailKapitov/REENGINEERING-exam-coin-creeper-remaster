@@ -90,3 +90,24 @@ def test_unknown_path(client):
     for r in (client.get("/nope"), client.post("/nope", json={})):
         assert r.status_code == 404
         assert r.json() == {"error": "Not Found"}
+
+
+def test_empty_body_is_invalid_json(client):
+    r = client.post("/register", content=b"", headers={"Content-Type": "application/json"})
+    assert r.status_code == 400
+    assert r.json() == {"error": "Invalid JSON"}
+
+
+def test_trailing_slash_is_not_found(client, token):
+    r = client.get("/data/", headers=auth(token))
+    assert r.status_code == 404
+    assert r.json() == {"error": "Not Found"}
+
+
+def test_token_signed_with_another_key_is_rejected(client):
+    import jwt
+
+    forged = jwt.encode({"email": "someone@test.local", "exp": 4102444800}, "not-the-server-key-but-long-enough-for-hs256", algorithm="HS256")
+    r = client.get("/data", headers=auth(forged))
+    assert r.status_code == 401
+    assert r.json() == {"error": "Invalid token"}
