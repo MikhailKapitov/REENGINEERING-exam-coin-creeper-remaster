@@ -22,37 +22,37 @@
  [
   "Duplicated lines (jscpd)",
   "5.29 % (11 clones)",
-  "1.73 % (3 clones)"
+  "1.58 % (3 clones)"
  ],
  [
   "Backend complexity: max / mean (radon CC)",
   "14 / 4.0",
-  "4 / 1.7"
+  "6 / 2.0"
  ],
  [
   "Backend maintainability index (per module)",
   "42",
-  "64 / 60"
+  "64 / 55"
  ],
  [
   "Non-blank lines: frontend / backend",
   "1316 / 137",
-  "1148 / 163"
+  "1221 / 205"
  ],
  [
   "Automated tests",
   "0",
-  "46 (23 backend, 20 frontend, 3 e2e)"
+  "66 (35 backend, 27 frontend, 4 e2e)"
  ],
  [
   "Line coverage: backend / frontend",
   "–",
-  "99 % / 52 %"
+  "99 % / 62 %"
  ],
  [
   "Main JS bundle (production build)",
   "399 kB (134 kB gzip)¹",
-  "294 kB (98 kB gzip)"
+  "295 kB (99 kB gzip)"
  ],
  [
   "First visit, login page²",
@@ -61,7 +61,7 @@
  ],
  [
   "Repeat visit (reload)²",
-  "36 KB / 41 requests",
+  "35 KB / 39 requests",
   "1 KB / 2 requests"
  ]
 ]

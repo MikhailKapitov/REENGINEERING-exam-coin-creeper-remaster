@@ -10,10 +10,11 @@ Re-engineering release (SFT7303 final project). Same UI, same API.
 ### Added
 - Docker Compose deployment on one port: nginx serves the app and proxies `/api/*` to the backend.
 - SQLite persistence: accounts, data and the token signing key survive restarts and redeploys.
-- Tests: 12 API contract tests (pass on v1.0 and v2.0), 4 regression tests for v1.0 defects,
-  7 backend unit tests, 20 frontend unit/component tests, 3 Playwright end-to-end tests, a stack smoke test.
-- CI (GitHub Actions) with dependency audits; tag `v*` publishes images to ghcr.io. `scripts/ci.sh` runs it locally.
-- `scripts/backup.sh` / `scripts/restore.sh`; `/health` endpoint; interactive API docs at `/api/docs`.
+- Tests: API contract tests (pass on v1.0 and v2.0), regression tests for v1.0 defects, backend unit tests,
+  frontend unit/component tests, Playwright end-to-end tests, a stack smoke test.
+- CI (GitHub Actions) with coverage, Bandit, dependency audits and a Trivy image scan; tag `v*` publishes images to
+  ghcr.io. `scripts/ci.sh` runs the same steps locally. Dependabot configuration.
+- `scripts/backup.sh` / `scripts/restore.sh`; `/health` endpoint; optional API docs at `/api/docs` (`API_DOCS=1`).
 - Benchmarks (`bench/`) comparing v1.0 and v2.0.
 
 ### Changed
@@ -22,7 +23,11 @@ Re-engineering release (SFT7303 final project). Same UI, same API.
   `crypto-js` → `@noble/hashes` (byte-identical SHA-256, existing passwords keep working).
 - Frontend state: reducer actions, memoized transaction cards, Stats page lazy-loaded.
 - Images resized to display size (WebP), font shipped as woff2 only; sounds loaded on first use.
-- API base URL is `/api` (same origin) instead of `http://localhost:8000`.
+- API base URL is `/api` (same origin) instead of `http://localhost:8000`; CORS headers removed (not needed).
+- Requests must declare `Content-Type: application/json` (the frontend always did); bodies are limited to 5 MB.
+- Pages wait for the user's data ("Loading…", Retry after a failed load); `/login` redirects when logged in.
+- Tag names are trimmed; whitespace-only names are ignored.
+- Containers run as unprivileged users with read-only root filesystems and no capabilities.
 
 ### Fixed
 - Production build left out all images and sounds (paths only worked on the dev server).
@@ -31,6 +36,11 @@ Re-engineering release (SFT7303 final project). Same UI, same API.
 - Passwords were printed to the server log; the token was printed to the browser console.
 - New transactions got the UTC time instead of local time.
 - Any network error logged the user out; after a failed load an edit could overwrite server data.
+- Found by independent review: logging in as another user while a session was open could save the previous user's
+  data into the new account; edits made less than a second before logging out were lost; nginx kept a stale backend
+  IP after the backend was recreated (502); 404s under `/assets/` were cacheable for a year; tokens without expiry
+  were accepted; NaN/Infinity were stored as invalid JSON; a lone Unicode surrogate caused a plain-text 500;
+  `/data/` redirected to an internal URL.
 
 ### Removed
 - Unused files (`App.css`, `index.css`, `static_version.html`, template SVGs), IE-era font formats.

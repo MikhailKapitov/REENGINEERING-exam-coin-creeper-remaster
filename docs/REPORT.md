@@ -1,12 +1,12 @@
 ---
 title: "Re-engineering CoinCreeper"
-subtitle: "From a five-day exam prototype to a tested, containerised web application"
+subtitle: "From a six-day exam prototype to a tested, containerised web application"
 author: "Mikhail Kapitov · group SE-261M · SFT7303 Software Development Management and Reengineering"
 date: "December 2026"
 ---
 
 **Repository:** `github.com/MikhailKapitov/REENGINEERING-exam-coin-creeper-remaster` — baseline tag `v1.0-legacy`, release tag `v2.0.0`.
-Every number in this report comes from a file in the repository (`bench/results/`, `docs/evidence/`) and can be reproduced with the commands in the README.
+All measurements, metrics and test results in this report come from files in the repository (`bench/results/`, `docs/evidence/`) and can be reproduced with the commands in the README; estimates, scores and plans are marked as such.
 
 # 1. Problem definition
 
@@ -28,13 +28,13 @@ since, so this project inherits it as a real, slightly dated codebase of ~1,850 
 | Maintainer — the author | can change the code safely, can deploy it | high |
 | Operator (whoever hosts it; today the author) | one-command deployment, backups, rollback | medium |
 | Course examiner | evidence of management and re-engineering skills | high (assessment) |
-| Original co-author (N. Umarov) | credit, knowledge of the UI code | low (consulted) |
+| Original co-author (N. Umarov) | credit, knowledge of the UI code | low (informed) |
 
 ## 1.3 Business problem
 
 The app cannot be put in front of users. Concretely: (1) the production build is broken — it only ever ran on the Vite
 development server; (2) every backend restart deletes all accounts and data, and logs everybody out; (3) 21 known
-vulnerabilities in the npm dependency tree, 17 of 17 direct dependencies outdated; (4) no tests at all, so any change is a
+vulnerabilities in the npm dependency tree, 17 of 18 direct dependencies outdated; (4) no tests at all, so any change is a
 gamble; (5) running it needs two terminals, two ports and a hard-coded `localhost` URL.
 
 ## 1.4 Constraints
@@ -113,17 +113,17 @@ It was never measured. Section 6.2 shows what measuring it actually reveals.
 
 ## 2.4 Baseline metrics
 
-Collected before any change (raw outputs in `bench/results/legacy/`); see Table 6 for the full before/after comparison.
+Collected before any change (raw outputs in `bench/results/legacy/`); see Section 6.1 for the full before/after comparison.
 
 | Metric | v1.0-legacy |
 |---|---|
 | npm audit (critical / high / moderate / low) | 1 / 12 / 5 / 3 = **21** |
-| Outdated direct npm dependencies | 17 of 17 |
+| Outdated direct npm dependencies | 17 of 18 |
 | ESLint problems | 28 (25 errors) |
 | Duplicated lines (jscpd, min 40 tokens) | 5.29 % (11 clones) |
 | Backend: max / average cyclomatic complexity; maintainability index | 14 (C) / 4.0; 41.7 |
 | Automated tests | 0 |
-| API contract tests (written in this project) on legacy | 12 pass; 4 defect tests fail |
+| API tests written in this project, run on legacy | contract tests pass; defect tests fail (final: 15 pass, 8 fail) |
 
 # 3. Governance plan
 
@@ -138,7 +138,7 @@ Collected before any change (raw outputs in `bench/results/legacy/`); see Table 
 
 Phase gates: **assess → plan → baseline → implement → evaluate → release → defend**. The baseline gate matters most:
 nothing was changed before the legacy metrics, benchmarks and contract tests were recorded. Inside "implement",
-backlog items flowed one at a time (WIP limit 1), each on its own branch, merged only when all tests passed.
+backlog items flowed one at a time (work-in-progress limit 1), each on its own branch, merged only when all tests passed.
 
 ## 3.2 Scope
 
@@ -148,8 +148,10 @@ multi-device sync conflicts, mobile app.
 
 ## 3.3 Prioritised backlog and estimates
 
-MoSCoW priorities; three-point estimates (optimistic / most likely / pessimistic, hours) for a solo developer *without* AI
-assistance, PERT expected value E = (O + 4M + P) / 6. "Actual" is wall-clock time between commits for the AI-assisted work.
+Priorities use MoSCoW (Must / Should / Could / Won't have). Estimates are three-point (optimistic O / most likely M /
+pessimistic P, in hours) for a solo developer *without* AI assistance, combined with the PERT formula E = (O + 4M + P) / 6.
+"Actual" is the elapsed time of the AI-assisted work: from commit timestamps for B1–B9, from the work log for B10–B11
+(committed together at the end). It does not include the author's review of the changes.
 
 | ID | Backlog item | Pri. | O | M | P | E | Actual | Fixes |
 |---|---|---|---|---|---|---|---|---|
@@ -162,8 +164,9 @@ assistance, PERT expected value E = (O + 4M + P) / 6. "Actual" is wall-clock tim
 | B7 | Frontend unit/component tests | Should | 2 | 4 | 6 | 4.0 | ≈ 2 min | — |
 | B8 | Docker, nginx, Compose, backup/restore | Must | 2 | 4 | 8 | 4.3 | ≈ 4 min | D2 |
 | B9 | CI pipeline | Must | 1 | 2 | 4 | 2.2 | ≈ 2 min | — |
-| B10 | Benchmarks, evaluation, charts | Must | 2 | 4 | 8 | 4.3 | ≈ 45 min | — |
-| B11 | Report and slides | Must | 6 | 10 | 16 | 10.3 | ≈ 1.5 h | — |
+| B10 | Benchmarks, evaluation, charts | Must | 2 | 4 | 8 | 4.3 | ≈ 30 min | — |
+| B11 | Report and slides | Must | 6 | 10 | 16 | 10.3 | ≈ 1 h | — |
+| B12 | Independent review and fixes (added during the project) | Must | – | – | – | – | ≈ 45 min | 6.7 |
 | | **Total** | | | | | **48.9 h** | ≈ 3 h | |
 
 The plan's critical path is B1 → B2 (backend contract) and B3 → B4 → B8 (deployable frontend); B5–B7 and B6 could be
@@ -202,7 +205,7 @@ messages (e.g. the React Router 8 decision). Versions follow SemVer; `CHANGELOG.
 | R4 | New framework is slower | M | M | benchmark before/after, same machine, back to back | trade-off found and documented (6.2) |
 | R5 | Strict CSP breaks features (confetti, charts, sounds) | M | M | e2e tests fail on any CSP violation | none |
 | R6 | Deadline overrun | M | H | MoSCoW; Could/Should items droppable | all items done |
-| R7 | AI-generated code wrong or not understood | M | H | tests at every level, author review, benchmarks, explainable small diffs | two wrong assumptions caught (6.2, 6.6) |
+| R7 | AI-generated code wrong or not understood | M | H | tests at every level, benchmarks, independent review, author review, small diffs | 3 wrong assumptions caught by measurement (6.2, 6.6); review found 3 bugs (6.7) |
 | R8 | Secrets committed | L | H | key generated at runtime and stored in the data volume; `.env` ignored | none committed |
 | R9 | Benchmark results distorted by the environment | M | M | scripted runs, legacy and new back to back | one distorted run found and repeated (6.6) |
 
@@ -246,7 +249,10 @@ checked by measurement afterwards (performance, compatibility).
 | Independence (no vendor lock-in, data ownership) | 5 | 5 | 5 | 5 | 5 | 1 |
 | **Weighted score** (of 5) | 100 | 3.25 | 3.75 | **4.00** | 2.95 | 3.40 |
 
-C wins, but narrowly over B. The deciding facts for C over B: the Python documentation explicitly warns that
+C wins, but narrowly over B (4.00 vs 3.75). *Sensitivity:* C leads B by 25 weighted points (C is better on
+maintainability, security, deployability and performance; B on effort and explainability). Moving 13 or more weight
+points from one of C's criteria to one of B's would make B the winner; no smaller re-weighting changes the ranking, and
+A, D and E trail C by 60 points or more. The deciding facts for C over B: the Python documentation explicitly warns that
 `http.server` is "not recommended for production"; B would hand-write validation, threading and persistence that FastAPI,
 uvicorn and SQLite provide tested; and C's extra cost is contained because the contract tests make the backend swap
 verifiable. D and E fail on risk and effort (D) and on lock-in plus a changed auth protocol (E), for no user-visible gain.
@@ -304,11 +310,16 @@ assistance carries a `Co-Authored-By` trailer. The baseline is the annotated tag
 
 `app/main.py` (FastAPI) and `app/storage.py` (SQLite) replace `server.py`. Compatibility was the main design constraint:
 custom exception handlers reproduce the legacy error format (`{"error": "..."}`, status 400 instead of FastAPI's 422,
-404 for unknown routes *and* methods); request bodies are validated by Pydantic models with strict string types, which
-removes the whole class of crash bugs rather than the two instances found. Endpoints are plain `def` functions, so
+404 for unknown routes *and* methods, "Invalid JSON" for empty or unparseable bodies), and a catch-all handler keeps that
+format even for unexpected errors. Request bodies are validated by Pydantic models with strict, length-limited strings,
+which removes the whole class of crash bugs rather than the instances found. Endpoints are plain `def` functions, so
 FastAPI runs them in a thread pool: a 50 ms Argon2 hash no longer blocks other requests. `GET /data` returns the JSON
-document exactly as stored, without decoding and re-encoding it, and every authenticated request costs one database
-query (the query itself confirms that the user exists). Passwords are no longer logged.
+document exactly as stored; every authenticated request costs one database query; tokens must carry an expiry; request
+bodies are capped at 5 MB with a JSON 413 (a plain ASGI middleware, no per-request overhead); data that is not valid JSON
+(NaN, Infinity) is rejected; the interactive API docs are opt-in (`API_DOCS=1`). Passwords are no longer logged.
+
+Deliberate, documented differences from legacy: requests must declare `Content-Type: application/json` (the frontend
+always did), and the CORS headers are gone (nginx makes everything same-origin).
 
 ## 5.3 Frontend
 
@@ -318,43 +329,55 @@ query (the query itself confirms that the user exists). Passwords are no longer 
   time it is played and reused afterwards.
 * **State (D10–D13).** A pure reducer with explicit actions (`ADD_TXN`, `UPDATE_TXN`, `DELETE_TXN`, `ADD_TAG`,
   `DELETE_TAG`) derives the balance; `TransactionCard` is memoised and receives callbacks that only depend on `dispatch`,
-  so typing re-renders one card. Saving waits until the data has loaded; only a 401 ends the session.
+  so typing re-renders one card.
+* **Sessions (D12 and review findings, 6.7).** A login starts from a clean state; a save still waiting for its debounce
+  is sent on logout, on login and when the page is hidden; results of requests from an earlier session are ignored;
+  pages show "Loading…" (and Retry after a failure) until the data has arrived; only a 401 ends the session.
 * **Duplicates (D8).** `AuthForm` serves Login and Register; `DateFilter` + `filterByDate` serve Dashboard and Stats.
 * **Size (D14).** Stats (with Chart.js) is lazy-loaded; images resized to twice their display size as WebP (logo
   372 kB → 7 kB); only the woff2 font is shipped.
 
 ## 5.4 Containers and operations
 
-Two images: `backend` (python:3.12-slim, non-root, health check) and `web` (multi-stage: node:24-alpine builds,
-nginx:1.30-alpine serves). One pitfall worth recording: nginx does not inherit `add_header` into a `location` that sets
-its own headers, so the security headers live in a snippet included in every location. `scripts/backup.sh` takes an
-online SQLite backup; `scripts/restore.sh` restores it (ownership and WAL files handled).
+Two images: `backend` (python:3.12-slim) and `web` (multi-stage: node:24-alpine builds, the official nginx:1.30-alpine
+serves). Both apply OS security updates at build time and run as unprivileged users (`app`, `nginx`) with a read-only
+root filesystem, all Linux capabilities dropped and `no-new-privileges`; only nginx is published. nginx re-resolves the
+backend through Docker's DNS every 2 s, so recreating the backend (as a restore does) cannot leave a stale address.
+Two configuration pitfalls worth recording: nginx does not inherit `add_header` into a `location` that sets its own
+headers (security headers therefore live in a snippet included in every location), and `always` on a cache header also
+caches error responses. `scripts/backup.sh` takes an online SQLite backup (mode 600, unique names); `scripts/restore.sh`
+validates the file, takes a safety backup, restores as the app user and waits until the API answers through nginx.
 
 ## 5.5 Testing
 
 | Level | Tool | Tests | What it guards |
 |---|---|---|---|
-| API contract (black-box HTTP) | pytest + httpx | 12 | behaviour the frontend relies on; runs against *any* server |
-| Legacy-defect regression | pytest | 4 | D4, D5 and non-object data; fail on legacy by design |
-| Backend unit / integration | pytest | 7 | persistence across restart, signing key, hashing |
-| Frontend unit / component | Vitest + Testing Library | 20 | reducer, filters, local time, hash compatibility, Dashboard save logic |
-| End-to-end UI | Playwright (Chromium) | 3 | full user journey, deep links, images, no CSP violations |
+| API contract (black-box HTTP) | pytest + httpx | 15 | behaviour the frontend relies on; runs against *any* server |
+| Legacy-defect regression | pytest | 8 | defects of v1.0 (4 found in the assessment, 4 in the review); fail on legacy by design |
+| Backend unit / integration | pytest | 12 | persistence across restart, signing key, token rules, limits, error format |
+| Frontend unit / component | Vitest + Testing Library | 27 | reducer, filters, local time, hash compatibility, save logic, sessions, routing |
+| End-to-end UI | Playwright (Chromium) | 4 | user journey, tags, charts, deep links, images, no CSP violations |
 | Stack smoke test | curl | 7 checks | routing, headers, caching, auth through nginx |
+| Security scans | Bandit, pip-audit, npm audit, Trivy | — | code, dependencies, container images |
 
 | Run | Result |
 |---|---|
-| Contract + defect tests on v1.0-legacy | 12 passed, **4 failed** (`docs/evidence/pytest-backend-legacy.txt`) |
-| All backend tests on v2.0 | 23 passed, coverage 99 % |
-| Frontend | 20 passed; line coverage 52 % (logic modules 85–100 %, pages covered by e2e) |
-| e2e + smoke on the Compose stack | 3 passed, 7/7 checks |
+| Contract + defect tests on v1.0-legacy | 15 passed, **8 failed** (`docs/evidence/pytest-backend-legacy.txt`) |
+| All backend tests on v2.0 | 35 passed; coverage 99 % (lines and branches) |
+| Frontend | 27 passed; line coverage 62 % (logic modules high; pages mainly covered by e2e) |
+| e2e + smoke on the Compose stack | 4 passed; smoke 7/7 |
+| Security scans | Bandit: no issues; pip-audit / npm audit: 0; Trivy: no fixable HIGH/CRITICAL in either image |
+
+All from `docs/evidence/ci-local.log`. Two session tests were checked against the previous code: both fail there.
 
 ## 5.6 CI/CD
 
-`.github/workflows/ci.yml` runs on every push and pull request: **backend** (tests with coverage, pip-audit) and
-**frontend** (lint, tests, build, `npm audit --audit-level=high`) in parallel, then **stack** (build images,
-`docker compose up --wait`, smoke test, Playwright e2e). A pushed tag `v*` adds **release**: versioned images are
-pushed to `ghcr.io`. `scripts/ci.sh` runs the same steps locally; its complete output is
-`docs/evidence/ci-local.log` (all checks passed). The GitHub-hosted run follows when the repository is pushed; the workflow and the local runner execute the same commands.
+`.github/workflows/ci.yml` runs on every push and pull request: **backend** (tests with coverage, Bandit, pip-audit) and
+**frontend** (lint, tests with coverage, build, `npm audit --audit-level=high`) in parallel, then **stack** (build
+images, `docker compose up --wait`, Trivy image scan, smoke test, Playwright e2e). A pushed tag `v*` adds **release**:
+versioned images are pushed to `ghcr.io`. Dependabot proposes weekly dependency updates, which go through the same
+gates. `scripts/ci.sh` runs the same steps locally; its complete output is `docs/evidence/ci-local.log` (all checks
+passed). The GitHub-hosted run follows when the repository is pushed.
 
 # 6. Evaluation
 
@@ -366,80 +389,90 @@ pushed to `ghcr.io`. `scripts/ci.sh` runs the same steps locally; its complete o
 | Outdated direct npm dependencies | 17 of 18 | 1 of 23 |
 | Python dependencies declared / audited | none / no | 4 pinned / pip-audit: 0 |
 | ESLint problems (project config) | 28 | 0 |
-| Duplicated lines (jscpd) | 5.29 % (11 clones) | 1.73 % (3 clones) |
-| Backend complexity: max / mean (radon CC) | 14 / 4.0 | 4 / 1.7 |
-| Backend maintainability index (per module) | 42 | 64 / 60 |
-| Non-blank lines: frontend / backend | 1316 / 137 | 1148 / 163 |
-| Automated tests | 0 | 46 (23 backend, 20 frontend, 3 e2e) |
-| Line coverage: backend / frontend | – | 99 % / 52 % |
-| Main JS bundle (production build) | 399 kB (134 kB gzip)¹ | 294 kB (98 kB gzip) |
+| Duplicated lines (jscpd) | 5.29 % (11 clones) | 1.58 % (3 clones) |
+| Backend complexity: max / mean (radon CC) | 14 / 4.0 | 6 / 2.0 |
+| Backend maintainability index (per module) | 42 | 64 / 55 |
+| Non-blank lines: frontend / backend | 1316 / 137 | 1221 / 205 |
+| Automated tests | 0 | 66 (35 backend, 27 frontend, 4 e2e) |
+| Line coverage: backend / frontend | – | 99 % / 62 % |
+| Main JS bundle (production build) | 399 kB (134 kB gzip)¹ | 295 kB (99 kB gzip) |
 | First visit, login page² | 2,640 KB / 32 requests | 112 KB / 5 requests |
-| Repeat visit (reload)² | 36 KB / 41 requests | 1 KB / 2 requests |
+| Repeat visit (reload)² | 35 KB / 39 requests | 1 KB / 2 requests |
 
 ¹ The legacy production build does not work (images and sounds missing); its size is given for comparison only.
 ² Headless Chromium, empty cache. Legacy measured the only way it ran (Vite dev server, unbundled development build),
 v2 through nginx — so these rows combine the build fix with the other changes. Raw data: `bench/results/`.
-The one outdated v2 package is a types-only patch (`@types/react` 19.3.4) published *during* the project — dependency
-drift is continuous, which is why a Dependabot configuration was added (weekly update pull requests, gated by CI).
+The duplication and complexity rows are not strictly like-for-like: the code base changed shape (more, smaller
+modules), which by itself lowers the mean complexity; the maximum (14 → 6) is the more robust figure. The one
+outdated v2 package is a types-only patch (`@types/react` 19.3.4) published *during* the project — dependency drift is
+continuous, which is why Dependabot was configured.
 
 ## 6.2 Performance
 
-All measurements: `bench/run_all.sh` (legacy from the `v1.0-legacy` tag, then v2), one run, same machine, back to back.
+All measurements: `bench/run_all.sh` (legacy from the `v1.0-legacy` tag, then v2), one final run, same machine, back to
+back. Earlier runs with the same methods showed the same picture, with individual values up to about 25 % apart
+(e.g. legacy, 500 transactions: 8.8 vs 11.1 ms; the randomly chosen sounds change step 3 of the network session).
 
 ![](img/render-keystroke.png){width=72%}
 
 **Typing.** One edit of a transaction's amount (React render + commit + style/layout, median of 55 edits, production
 builds of both versions in the same browser). Legacy grows linearly — every card re-renders — from 3.4 ms with 100
-transactions to 24.4 ms with 2,000, crossing the 16.7 ms frame budget at roughly 1,300 transactions. v2 stays between
-2.0 and 5.9 ms because only the edited card re-renders.
+transactions to 24.9 ms with 2,000, crossing the 16.7 ms frame budget at roughly 1,300 transactions. v2 stays between
+2.2 and 6.0 ms because only the edited card re-renders.
 
 ![](img/network.png){width=100%}
 
 **Network.** A scripted visit (open the login page, open the dashboard with 20 transactions, type 50 characters,
-delete 5 transactions, reload) transfers 2,927 KB in 108 requests on legacy and 210 KB in 14 requests on v2. The
-repeat visit shows the caching policy: legacy revalidates all 41 resources (`Cache-Control: no-cache`), v2 sends two
+delete 5 transactions, reload) transfers 2,927 KB in 106 requests on legacy and 185 KB in 13 requests on v2. The
+repeat visit shows the caching policy: legacy revalidates 39 resources (`Cache-Control: no-cache`), v2 sends two
 requests (`index.html` and the data) because content-hashed assets are cached as immutable.
 
 **The audio hypothesis — refuted.** I expected the sounds to be re-downloaded on every keystroke (four `new Audio()`
-per render). Measured: zero audio requests while typing, in Chromium *and* in Firefox — browsers reuse media by URL.
-The real costs were different: all 8 sound files (95 KB) were downloaded on every dashboard visit whether or not
-anything was ever deleted, and revalidated (16 requests) on every reload. In v2 a sound is fetched the first time it is
-played (step 3: 4 sounds, 96 KB, chosen at random) and then cached for a year. The fix was right; the reason I had for
-it was wrong — measurement found the actual problem.
+per render). Measured (`bench/audio_probe.py`, `bench/results/audio-*.json`): zero audio loads while typing 50
+characters, in Chromium *and* in Firefox — browsers reuse media by URL. The real costs were different: opening the
+dashboard loaded the sound files 8 times in Chromium and 16 times in Firefox, whether or not anything was ever deleted,
+and every reload revalidated them (14 requests). In v2, opening the dashboard loads no sound at all; a sound is fetched
+the first time it is played (in the scripted session: 3 sounds, 70 KB) and then cached for a year. The fix was right;
+the reason I had for it was wrong — measurement found the actual problem.
 
 ![](img/backend-throughput.png){width=100%}
 
 **Backend.** *Login* runs Argon2id (64 MiB, 3 passes, ≈ 50 ms): legacy handles one at a time, 19 logins/s whatever the
-load; v2 hashes in parallel, 33 logins/s from 4 clients on (then CPU-bound — Argon2 is expensive by design).
-*Robustness:* while one client holds an unfinished request, legacy serves **0** other requests in 5 s, v2 serves 358.
-*The trade-off:* for a trivial request (`GET /data`, 50 transactions) one FastAPI worker manages 1,393 requests/s at
-32 clients against 5,041 for the bare stdlib server (p95 latency 35 ms vs 1 ms) — per-request framework overhead
-(validation, dependency injection, thread-pool hand-off) in one Python process. Writes are slower still (1,020/s vs
-4,830/s) because v2 *writes to disk* and legacy wrote to a dict that was lost on restart. In context: a user editing
-transactions causes at most about one save per second (debounced), so one worker is three orders of magnitude above
-need. And v2 scales out: with 4 worker processes it serves 5,313 requests/s — the ceiling of the single-threaded load
-client (≈ 5,000/s), so legacy and v2 are both client-bound there. Legacy *cannot* use a second process at all: its
-data lives in one process's memory. The shipped default is 2 workers.
+load; v2 hashes in parallel: 34 logins/s from 4 clients on (then CPU-bound — Argon2 is expensive by design). With a single
+client both are equal within measurement noise (19.2 vs 18.5/s); with 16 concurrent logins the median latency is higher
+on v2 (474 vs 360 ms), because the hashes share the CPU instead of queuing.
+*Robustness:* while one client holds an unfinished request, legacy serves **0** other requests in 5 s, v2 serves 369.
+*The trade-off:* for a trivial request (`GET /data`, 50 transactions) one FastAPI worker manages 1,386 requests/s at
+32 clients against 5,179 for the bare stdlib server (p95 latency 31 ms vs 1 ms) — per-request framework overhead
+(validation, dependency injection, thread-pool hand-off) in one Python process. Writes are slower still (1,042/s vs
+4,882/s), most likely because v2 *writes to disk* while legacy wrote to a dict that was lost on restart. In context: a
+user editing transactions causes at most about one save per second (debounced), so one worker is three orders of
+magnitude above need. And v2 scales out: with 4 worker processes it serves 5,314 requests/s — the ceiling of the
+single-threaded load client (≈ 5,000/s), so both versions are client-bound there. Legacy *cannot* use a second process
+at all: its data lives in one process's memory. The shipped default is 2 workers.
 
 ## 6.3 Success criteria
 
 | # | Criterion | Result | Met |
 |---|---|---|---|
-| O1 | one command, one port, smoke test passes | `docker compose up --wait`; smoke 7/7; e2e 3/3 on the stack | yes |
-| O2 | data and sessions survive restart/redeploy | automated restart test; `down`/`up` and rollback rehearsal kept data and login | yes |
-| O3 | 0 known high/critical vulnerabilities, enforced | npm audit 0 (of any severity), pip-audit 0; both gate CI | yes |
-| O4 | same contract on both; defects fixed | contract 12/12 on v1.0 and v2.0; defect tests 0/4 → 4/4 | yes |
-| O5 | lint clean, less duplication/complexity, tests | ESLint 28 → 0; duplication 5.29 % → 1.73 %; max CC 14 → 4; 0 → 46 tests | yes |
-| O6 | typing < 16.7 ms at 2,000; fewer bytes; login not slower | 24.4 → 5.9 ms; 2,927 → 210 KB per session; login 19 → 33/s | yes, with the documented trade-off for trivial requests on one worker |
+| O1 | one command, one port, smoke test passes | `docker compose up --wait`; smoke 7/7; e2e 4/4 on the stack | yes |
+| O2 | data and sessions survive restart/redeploy | automated restart test; restart and `down`/`up` in the rehearsal log | yes |
+| O3 | 0 known high/critical vulnerabilities, enforced | npm audit 0, pip-audit 0, Trivy 0 fixable HIGH/CRITICAL; all gate CI | yes |
+| O4 | same contract on both; defects fixed | contract 15/15 on v1.0 and v2.0; defect tests 0/8 → 8/8 | yes |
+| O5 | lint clean, less duplication/complexity, tests | ESLint 28 → 0; duplication 5.29 % → 1.58 %; max CC 14 → 6; 0 → 66 tests | yes |
+| O6 | typing < 16.7 ms at 2,000; fewer bytes; login not slower | 24.9 → 6.0 ms; 2,927 → 185 KB per session; logins 19 → 34/s (equal for a single client) | yes, with the documented trade-offs (6.2) |
 | O7 | CI, release by tag, rollback rehearsed | workflow + local run log; release job; rehearsal log | yes (GitHub-hosted run after push) |
 
 ## 6.4 Security
 
-*Fixed:* known dependency vulnerabilities 21 → 0 with audits as CI gates; passwords no longer logged, token no longer
-in the console; typed validation instead of crashes; request bodies limited to 1 MB at nginx (legacy read any
-`Content-Length` into memory); one idle client can no longer block the server; CORS `*` gone (same origin); the backend
-is not published, containers run as non-root; Content-Security-Policy (no inline scripts), `X-Frame-Options: DENY`,
-`nosniff`, `Referrer-Policy`, no nginx version banner; the signing key is generated at runtime, never in the repository.
+*Fixed:* known dependency vulnerabilities 21 → 0; fixable HIGH/CRITICAL image vulnerabilities 9 + 3 (first build) → 0
+(`docs/evidence/trivy.txt`);
+audits, Bandit and Trivy are CI gates. Passwords no longer logged, token no longer in the console; typed validation
+instead of crashes; tokens must expire; request bodies limited to 5 MB in nginx *and* the backend (legacy read any
+`Content-Length` into memory); one idle client can no longer block the server; CORS `*` gone (same origin); the
+backend is not published; containers run as non-root with read-only root filesystems and no capabilities;
+Content-Security-Policy (no inline scripts), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, no nginx version
+banner; API docs off by default; the signing key is generated at runtime, never in the repository.
 
 *Remaining risks, accepted for this scope and listed in the roadmap:*
 
@@ -448,65 +481,91 @@ is not published, containers run as non-root; Content-Security-Policy (no inline
 | No TLS | credentials travel in clear; the SHA-256 pre-hash is password-equivalent, not a protection | terminate HTTPS in front of nginx |
 | No rate limiting on `/login` | online password guessing | `limit_req` in nginx or app-level lockout |
 | Parallel Argon2 (64 MiB each) | a login flood can exhaust memory | cap concurrent hashes (semaphore) |
+| Signing key in the database unless `SECRET_KEY` is set | a leaked backup allows forging tokens | set `SECRET_KEY` in production (README); backups are mode 600 |
 | JWT in `localStorage` | readable by any XSS | CSP blocks inline scripts; HttpOnly cookie later |
 | Whole-document saves | two open tabs: last write wins | per-transaction endpoints |
-| `register` reveals existing emails | account enumeration | inherent in the unchanged contract |
+| Account enumeration | `register` says "User already exists"; login is faster for unknown users | inherent in the unchanged contract |
 | `style-src 'unsafe-inline'` | weaker CSP for styles | needed by React inline styles; move styles to CSS |
 
 ## 6.5 Migration and rollback
 
 **Data migration.** None was needed: v1.0 kept everything in memory, so every v1.0 restart already started empty.
-Compatibility holds in both directions by design — identical HTTP contract (12 contract tests), byte-identical
-client-side SHA-256 (unit test with the value produced by the legacy library), unchanged Argon2id storage format. The
-database records a schema version (`PRAGMA user_version = 1`), so future migrations can be detected and run after a
-backup.
+The new backend accepts exactly what the old client sends — identical HTTP contract (15 contract tests) and the same
+client-side SHA-256 digest (unit test with the value produced by the legacy library) — and stores passwords in the
+same Argon2id format. The database records a schema version (`PRAGMA user_version = 1`), so future migrations can be
+detected and run after a backup.
 
-**Validation criteria for a release:** CI green (tests, linters, audits); after deployment the smoke test passes.
-**Rollback triggers:** smoke test fails; errors in the logs; a data problem reported.
+**Validation criteria for a release:** CI green (tests, linters, audits, scans); after deployment the smoke test
+passes. **Rollback triggers:** smoke test fails; errors in the logs; a data problem reported.
 
 **Procedure** (README): `scripts/backup.sh` → `APP_VERSION=x.y.z docker compose up -d` → `scripts/smoke.sh` → on failure
 `APP_VERSION=<previous> docker compose up -d --no-build` → only if data is affected, `scripts/restore.sh <backup>`.
 
-**Rehearsal** (`docs/evidence/rollback-rehearsal.log`): deploy 2.0.0, create a user with data, back up; deploy a
-deliberately broken 2.0.1 (nginx forwards `/api` to a wrong port). Both containers still reported *healthy*, but the
-smoke test failed at `/api/health`; rolling back to the 2.0.0 images took about 20 s without a rebuild; the smoke test
-passed and the user's data and session were intact. Lesson: container health checks alone would have shipped this
-release — the end-to-end smoke test is the real release gate. Backup and restore were rehearsed separately (change
-after backup, restore, change gone, writes work). A rollback to v1.0-legacy is possible (`git checkout v1.0-legacy`)
-but brings back the defects; the data volume stays untouched for the next roll-forward.
+**Rehearsal** (`docs/evidence/rollback-rehearsal.log`, script alongside): deploy 2.0.0; create a user with data;
+restart the backend, then `docker compose down` and `up` — data and login survive both; back up; deploy a deliberately
+broken 2.0.1 (nginx forwards `/api` to a wrong port). Both containers reported *healthy*, but the smoke test failed at
+`/api/health`; rolling back to the 2.0.0 images took 12.0 s without a rebuild; the smoke test passed and the user's
+data and token were intact. Finally a simulated data problem (wrong data saved) was undone with `restore.sh`.
+Lesson: container health checks alone would have shipped the broken release — the end-to-end smoke test is the real
+release gate. A rollback to v1.0-legacy is possible (`git checkout v1.0-legacy`) but brings back the defects; the data
+volume stays untouched for the next roll-forward.
 
 ## 6.6 Threats to validity and limitations
 
-* **One machine.** Absolute numbers are specific to this laptop; legacy and v2 were measured back to back with the same
-  scripts, so the comparison holds better than the absolute values.
+* **One machine, one final run.** Absolute numbers are specific to this laptop; legacy and v2 were measured back to
+  back with the same scripts, so the comparison holds better than the absolute values.
 * **Load generator.** ApacheBench is single-threaded and saturates near 5,000 requests/s; above that both versions
   are client-bound.
 * **Unequal network baseline.** Legacy could only be measured on the dev server (Section 6.1, note ²).
-* **Two of my own measurement errors, found and fixed.** (1) The first full benchmark measured a stale 4-worker
-  server left from a manual test instead of the 1-worker configuration — killing one process does not stop uvicorn's
-  workers. The runner now kills whole process groups and refuses to start on a busy port. (2) The first keystroke
-  method waited for the next browser task, which sometimes queued behind a frame: results were bimodal (2 ms / 32 ms).
-  The current method waits only for React's microtask flush and checks that the update was committed. Both errors
-  surfaced only because results disagreed between repeated runs — repetition is part of the method.
-* **Coverage.** Frontend unit tests cover 52 % of lines; pages are covered by the e2e tests instead. E2E runs in
-  Chromium only; the audio measurement used Chromium and Firefox.
+* **Two of my own measurement errors, found and fixed.** (1) A benchmark run measured a stale 4-worker server left from
+  a manual test instead of the 1-worker configuration — killing one process does not stop uvicorn's workers. The
+  runner now kills whole process groups and refuses to start on a busy port. (2) The first keystroke method waited for
+  the next browser task, which sometimes queued behind a frame: results were bimodal (2 ms / 32 ms). The current
+  method waits only for React's microtask flush and checks that the update was committed. Both errors surfaced only
+  because results disagreed between repeated runs — repetition is part of the method.
+* **Coverage.** Frontend unit tests cover 62 % of lines; pages are covered mostly by the e2e tests, which run in
+  Chromium only. The audio probe used Chromium and Firefox.
 * **CI evidence** is local until the repository is pushed.
-* **Effort.** The "actual" column measures AI-assisted generation and automated verification, not the author's
-  review time (planned for 15–16 Dec); estimating AI-assisted work remains an open question.
+* **Effort.** The "actual" column measures AI-assisted work, not the author's review time (planned for 15–16 Dec);
+  estimating AI-assisted work remains an open question.
+
+## 6.7 Independent review
+
+Self-written tests only check what their author thought of. After the first complete version, four reviewers with no
+access to my reasoning (fresh AI agents, each given only the repository, the assignment and a scope: backend,
+frontend, operations/CI/benchmarks, documentation) were asked to find defects and to prove each with a reproduction.
+They found no critical issue, but real ones:
+
+| Finding (reproduced by the reviewer) | Fix | Evidence |
+|---|---|---|
+| Logging in as user B while user A's unsaved state was pending could save A's data into B's account | login starts a clean state; pending saves are tied to their session | session test fails on the old code |
+| Edits made less than 1 s before logging out were lost (also in legacy) | pending save sent on logout and page hide | session test fails on the old code |
+| After the backend was recreated with a new IP, nginx kept the old one: `/api` returned 502 | DNS re-resolution in nginx | backend recreated with a new IP; restore rehearsal |
+| 404s under `/assets/` were cacheable for a year | cache header only on success | smoke/manual check |
+| Tokens without expiry accepted; NaN stored as invalid JSON; a lone Unicode surrogate gave a plain-text 500; `/data/` redirected to an internal URL | stricter validation, catch-all handler | 4 new defect tests, 5 unit tests |
+| Report claims without evidence (restore rehearsal, frontend coverage, Firefox), wrong counts (17 of 17), overstatements | evidence added, text corrected | this report |
+
+Two of my fixes introduced new problems, caught by checking the fixes as hard as the features: an "unprivileged" nginx
+base image turned out to lag behind and carried four critical nginx vulnerabilities (Trivy) — replaced by the official
+image run as a non-root user; and the new safety backup in `restore.sh` could overwrite the very file being restored
+when both were made within the same second — caught by a restore test with a fresh user, fixed with unique names.
+A second, smaller review round checked the fixes.
 
 # 7. Conclusions
 
-All seven objectives were met — O6 with an explicitly documented trade-off. The app now deploys with one command,
-keeps its data, has no known vulnerable dependencies, is covered by 46 automated tests plus a smoke test, and is
-measurably faster where users feel it (typing, page weight, logins under load).
+All seven objectives were met — O6 with explicitly documented trade-offs. The app now deploys with one command,
+keeps its data, has no known vulnerable dependencies or fixable image vulnerabilities, is covered by 66 automated tests
+plus a smoke test and four security scanners, and is measurably faster where users feel it (typing, page weight,
+logins under load).
 
-Three lessons carry beyond this project. **First**, characterization tests written *before* any change turned the
-riskiest step — replacing the backend implementation — into a verifiable one: the same 12 tests passed on both
+Four lessons carry beyond this project. **First**, characterization tests written *before* any change turned the
+riskiest step — replacing the backend implementation — into a verifiable one: the same contract tests pass on both
 servers. **Second**, measurement corrected assumptions three times: my hypothesis about the audio was wrong (the legacy
 "optimisation" that caused the problem had never been measured either), and two of my own benchmark methods were
-distorted until repeated runs exposed them.
-**Third**, modernisation is a trade: a framework costs per-request CPU but buys validation, durability and horizontal
-scaling; such costs belong in the report, not hidden behind a favourable chart.
+distorted until repeated runs exposed them. **Third**, an independent review found what self-testing missed — two
+data-loss bugs and a deployment bug — and fixes need the same scrutiny as features. **Fourth**, modernisation is a
+trade: a framework costs per-request CPU but buys validation, durability and horizontal scaling; such costs belong in
+the report, not hidden behind a favourable chart.
 
 Recommended next steps, in order: HTTPS; login rate limiting and a cap on concurrent Argon2 hashes; per-transaction API
 endpoints; TypeScript; pin base images by digest; let Dependabot plus CI keep the dependencies current.
@@ -527,5 +586,7 @@ endpoints; TypeScript; pin base images by digest; let Dependabot plus CI keep th
 
 As allowed by the instructor (course chat, 14 Dec 2026), AI assistance (Claude, Anthropic) was used throughout: code
 analysis, implementation, tests, benchmarks, diagrams, this report and the slides. Every commit made with it carries a
-`Co-Authored-By` trailer. The author set the scope and priorities, approved the key decisions (FastAPI + SQLite, Docker + nginx, local-only work), and verified the
-results by running the test suites, the CI script and the benchmarks; the evidence files are in the repository.
+`Co-Authored-By` trailer (merge commits excepted). The author set the scope and priorities and approved the key
+decisions (FastAPI + SQLite, Docker + nginx, local-only work); the results are checked by the automated tests, the CI
+script, the benchmarks and an independent review (Section 6.7), and the author reviews every change before the defense
+(planned 15–16 Dec). The evidence files are in the repository.

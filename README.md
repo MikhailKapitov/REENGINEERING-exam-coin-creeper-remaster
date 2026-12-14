@@ -2,7 +2,7 @@
 
 🪙 Simplistic Coin-Keeper-like finance manager: transactions, tags, pie charts, 💣 explosions.
 
-Originally our uni frontend exam project (May 2025, tag [`v1.0-legacy`](../../tree/v1.0-legacy)).
+Originally our uni frontend exam project (May 2025, git tag `v1.0-legacy`).
 This version is the **SFT7303 Software Development Management and Reengineering** final project:
 same app, same look, same API, re-engineered underneath.
 
@@ -10,8 +10,8 @@ same app, same look, same API, re-engineered underneath.
 |---|---|---|
 | Run it | Vite dev server + `python server.py` (no prod build worked) | `docker compose up` — one port |
 | Backend | `http.server`, single thread, data in memory | FastAPI + SQLite, thread pool / workers |
-| Frontend deps | 21 known vulnerabilities, 17/17 outdated | 0 vulnerabilities, all current |
-| Tests / CI | none | 23 backend + 20 frontend + 3 e2e, GitHub Actions |
+| Frontend deps | 21 known vulnerabilities, 17 of 18 outdated | 0 known vulnerabilities, current (Dependabot keeps them so) |
+| Tests / CI | none | backend, frontend and end-to-end tests, security scans, GitHub Actions |
 
 Details and measurements: [`docs/REPORT.pdf`](docs/REPORT.pdf) · slides: [`docs/slides.pdf`](docs/slides.pdf) (`.odp` alongside).
 
@@ -29,16 +29,20 @@ docker compose down               # stop (data is kept in the 'data' volume)
 |---|---|
 | `http://localhost:8080/` | the app |
 | `http://localhost:8080/api/*` | the API (`/register`, `/login`, `/data`, `/health`) |
-| `http://localhost:8080/api/docs` | interactive API documentation |
+| `http://localhost:8080/api/docs` | interactive API documentation (only with `API_DOCS=1`) |
 
 Configuration (environment variables or a `.env` file next to `compose.yaml`):
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PORT` | `8080` | host port of the app |
+| `PORT` | `8080` | host port of the app (`127.0.0.1:8080` = local access only) |
 | `WEB_CONCURRENCY` | `2` | backend worker processes |
-| `SECRET_KEY` | *(generated)* | token signing key; if unset, generated once and stored in the database |
+| `SECRET_KEY` | *(generated)* | token signing key — **set it in production**; if unset, it is generated once and stored in the database, so backups contain it |
+| `API_DOCS` | `0` | `1` enables the interactive API docs at `/api/docs` |
 | `APP_VERSION` | `latest` | image tag, used for rollback (below) |
+
+Both containers run as unprivileged users with a read-only root filesystem, no Linux capabilities and
+`no-new-privileges`; only nginx is published. Requests are limited to 5 MB (`MAX_BODY_BYTES`).
 
 ## Development
 
@@ -67,16 +71,17 @@ scripts/ci.sh                                     # everything CI does, locally 
 The backend contract tests are black-box HTTP tests: `API_URL=http://localhost:8000 pytest tests/test_api_contract.py`
 runs them against any server, including the legacy one.
 
-CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — tests, linters, dependency audits, then the whole stack
-with smoke + e2e tests. Pushing a tag `v*` also publishes versioned images to `ghcr.io`.
+CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — tests with coverage, linters, Bandit (static security
+analysis), dependency audits, then the whole stack: Trivy image scan, smoke and e2e tests. Pushing a tag `v*` also publishes versioned images to `ghcr.io`.
 
 ## Operations
 
-**Backup / restore** (online, safe while running):
+**Backup / restore** (online, safe while running). Backups contain password hashes (and the signing key unless
+`SECRET_KEY` is set): they are written with mode 600 — keep them private.
 
 ```bash
 scripts/backup.sh                         # -> backups/coin-creeper-<timestamp>.db
-scripts/restore.sh backups/<file>.db      # stops the backend, restores, starts it again
+scripts/restore.sh backups/<file>.db      # safety backup, stop backend, restore, start, wait until healthy
 ```
 
 **Release and rollback.** Build every release with its version tag, so earlier images stay available:
@@ -104,4 +109,5 @@ The database carries a schema version (`PRAGMA user_version`, currently 1) for f
 - Sounds: [Minecraft Wiki](https://minecraft.wiki/w/Category:Explosion_sounds); font: Minecraft Rus.
 - v1.0 by Mikhail Kapitov and Nodirbek Umarov. v2.0 re-engineering by Mikhail Kapitov, with AI assistance
   (Claude, Anthropic) for code analysis, implementation, tests, benchmarks and documentation, as permitted by
-  the instructor. All results were checked by running the tests and benchmarks in this repository.
+  the instructor (declared in every non-merge commit). Every result can be re-checked with the tests, CI script and
+  benchmarks in this repository; `docs/evidence/` holds the logs.

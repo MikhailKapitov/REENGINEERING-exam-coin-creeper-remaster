@@ -1,0 +1,13 @@
+{
+ "label": "legacy",
+ "chromium": {
+  "ogg_loads_opening_dashboard": 8,
+  "ogg_loads_while_typing_50_chars": 0,
+  "ogg_request_events_while_typing": 0
+ },
+ "firefox": {
+  "ogg_loads_opening_dashboard": 16,
+  "ogg_loads_while_typing_50_chars": 0,
+  "ogg_request_events_while_typing": 0
+ }
+}

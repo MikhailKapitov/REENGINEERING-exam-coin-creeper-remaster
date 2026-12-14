@@ -53,12 +53,16 @@ def backend():
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     for ax, scenario, title in [(axes[0], "GET /data", "Load data (GET /data)"),
                                 (axes[1], "POST /login", "Log in (POST /login, Argon2)")]:
-        for file, color, label, dy in series:
+        lines = []
+        for file, color, label, _ in series:
             rows = [r for r in read_csv(file) if r["scenario"] == scenario]
             xs = [int(r["concurrency"]) for r in rows]
             ys = [float(r["rps"]) for r in rows]
             line(ax, range(len(xs)), ys, color, label)
-            end_label(ax, len(xs) - 1, ys[-1], f"{ys[-1]:,.0f}", dy)
+            lines.append(ys[-1])
+        # end labels: nudge the top one up and the second one down so close values stay readable
+        for rank, y in enumerate(sorted(lines, reverse=True)):
+            end_label(ax, len(xs) - 1, y, f"{y:,.0f}", [6, -6, 0][rank])
         ax.set_xticks(range(len(xs)), [str(x) for x in xs])
         ax.set_xlabel("concurrent clients")
         ax.set_title(title)
