@@ -1,0 +1,26 @@
+
+> coin-creeper@2.0.0 build
+> vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 147 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      0.51 kB │ gzip:  0.32 kB
+dist/assets/minecraft_rus_regular-BN8WV5sO.woff2     4.27 kB
+dist/assets/logo-CosSwEN9.webp                       7.01 kB
+dist/assets/Firework_blast-Cl-9xCN5.ogg             11.07 kB
+dist/assets/Firework_blast_far-C6x4DmmP.ogg         14.72 kB
+dist/assets/creeper_favicon-CU1OEP7M.ico            16.95 kB
+dist/assets/Firework_large_blast-CYkOSJB4.ogg       17.30 kB
+dist/assets/Explosion1-D5rHAtaC.ogg                 19.73 kB
+dist/assets/Firework_large_blast_far-DMJ8wO-a.ogg   21.91 kB
+dist/assets/Explosion4-Bs8mSN9q.ogg                 25.09 kB
+dist/assets/Explosion2-KmOKC6GC.ogg                 25.24 kB
+dist/assets/Explosion3-BYPq0L_q.ogg                 25.29 kB
+dist/assets/index-C-x6C0ic.css                       8.94 kB │ gzip:  2.17 kB
+dist/assets/Stats-BvYBf2aG.js                      170.39 kB │ gzip: 59.33 kB
+dist/assets/index-Bu6k04aj.js                      294.00 kB │ gzip: 98.29 kB
+
+✓ built in 298ms

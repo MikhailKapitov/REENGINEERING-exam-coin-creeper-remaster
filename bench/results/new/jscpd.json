@@ -1,0 +1,553 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-14T16:55:12.119Z",
+    "formats": {
+      "python": {
+        "sources": {
+          "backend/app/storage.py": {
+            "lines": 82,
+            "tokens": 723,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/app/main.py": {
+            "lines": 133,
+            "tokens": 1163,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 215,
+          "tokens": 1886,
+          "sources": 2,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "javascript": {
+        "sources": {
+          "frontend/src/pages/Stats.jsx": {
+            "lines": 13,
+            "tokens": 142,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Settings.jsx": {
+            "lines": 15,
+            "tokens": 180,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Register.jsx": {
+            "lines": 2,
+            "tokens": 25,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Login.jsx": {
+            "lines": 2,
+            "tokens": 25,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Dashboard.jsx": {
+            "lines": 9,
+            "tokens": 157,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/context/data.js": {
+            "lines": 61,
+            "tokens": 864,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/context/DataContext.jsx": {
+            "lines": 2,
+            "tokens": 24,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/TransactionCard.jsx": {
+            "lines": 40,
+            "tokens": 363,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/Header.jsx": {
+            "lines": 1,
+            "tokens": 26,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/DateFilter.jsx": {
+            "lines": 7,
+            "tokens": 153,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/AuthForm.jsx": {
+            "lines": 13,
+            "tokens": 237,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/utils.js": {
+            "lines": 20,
+            "tokens": 296,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/effects.js": {
+            "lines": 70,
+            "tokens": 776,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/api.js": {
+            "lines": 55,
+            "tokens": 519,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/App.jsx": {
+            "lines": 11,
+            "tokens": 181,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 321,
+          "tokens": 3968,
+          "sources": 15,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "jsx": {
+        "sources": {
+          "frontend/src/pages/Stats.jsx": {
+            "lines": 87,
+            "tokens": 788,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Settings.jsx": {
+            "lines": 48,
+            "tokens": 499,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Register.jsx": {
+            "lines": 14,
+            "tokens": 106,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Login.jsx": {
+            "lines": 14,
+            "tokens": 106,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/pages/Dashboard.jsx": {
+            "lines": 39,
+            "tokens": 518,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/context/DataContext.jsx": {
+            "lines": 50,
+            "tokens": 724,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/TransactionCard.jsx": {
+            "lines": 58,
+            "tokens": 474,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/Header.jsx": {
+            "lines": 36,
+            "tokens": 366,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/DateFilter.jsx": {
+            "lines": 16,
+            "tokens": 243,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/components/AuthForm.jsx": {
+            "lines": 39,
+            "tokens": 487,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/main.jsx": {
+            "lines": 16,
+            "tokens": 117,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/App.jsx": {
+            "lines": 39,
+            "tokens": 462,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 456,
+          "tokens": 4890,
+          "sources": 12,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "css": {
+        "sources": {
+          "frontend/src/css/styles.css": {
+            "lines": 626,
+            "tokens": 4119,
+            "sources": 1,
+            "clones": 6,
+            "duplicatedLines": 56,
+            "duplicatedTokens": 466,
+            "percentage": 8.95,
+            "percentageTokens": 11.31,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 626,
+          "tokens": 4119,
+          "sources": 1,
+          "clones": 3,
+          "duplicatedLines": 28,
+          "duplicatedTokens": 233,
+          "percentage": 4.47,
+          "percentageTokens": 5.66,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 1618,
+      "tokens": 14863,
+      "sources": 30,
+      "clones": 3,
+      "duplicatedLines": 28,
+      "duplicatedTokens": 233,
+      "percentage": 1.73,
+      "percentageTokens": 1.57,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "css",
+      "lines": 10,
+      "fragment": ";\n    color: white;\n    border: 2px solid #1a252f;\n    border-radius: 4px;\n    cursor: pointer;\n    font-weight: bold;\n    text-transform: uppercase;\n    box-shadow: 0 2px 0 #1a252f;\n    transition: all 0.2s;\n    font-size",
+      "tokens": 75,
+      "firstFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 255,
+        "end": 264,
+        "startLoc": {
+          "line": 255,
+          "column": 30,
+          "position": 1758
+        },
+        "endLoc": {
+          "line": 264,
+          "column": 14,
+          "position": 1833
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 149,
+        "end": 158,
+        "startLoc": {
+          "line": 149,
+          "column": 30,
+          "position": 1033
+        },
+        "endLoc": {
+          "line": 158,
+          "column": 16,
+          "position": 1108
+        }
+      }
+    },
+    {
+      "format": "css",
+      "lines": 10,
+      "fragment": ";\n    color: white;\n    border: 2px solid #1a252f;\n    border-radius: 4px;\n    cursor: pointer;\n    font-weight: bold;\n    text-transform: uppercase;\n    box-shadow: 0 2px 0 #1a252f;\n    transition: all 0.2s;\n    margin-top",
+      "tokens": 75,
+      "firstFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 355,
+        "end": 364,
+        "startLoc": {
+          "line": 355,
+          "column": 30,
+          "position": 2440
+        },
+        "endLoc": {
+          "line": 364,
+          "column": 15,
+          "position": 2515
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 149,
+        "end": 158,
+        "startLoc": {
+          "line": 149,
+          "column": 30,
+          "position": 1033
+        },
+        "endLoc": {
+          "line": 158,
+          "column": 16,
+          "position": 1108
+        }
+      }
+    },
+    {
+      "format": "css",
+      "lines": 11,
+      "fragment": "rem;\n    background-color: #3498db;\n    color: white;\n    border: 2px solid #1a252f;\n    border-radius: 4px;\n    cursor: pointer;\n    font-weight: bold;\n    text-transform: uppercase;\n    box-shadow: 0 2px 0 #1a252f;\n    transition: all 0.2s;\n  }",
+      "tokens": 83,
+      "firstFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 379,
+        "end": 389,
+        "startLoc": {
+          "line": 379,
+          "column": 17,
+          "position": 2605
+        },
+        "endLoc": {
+          "line": 389,
+          "column": 4,
+          "position": 2688
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/css/styles.css",
+        "start": 148,
+        "end": 158,
+        "startLoc": {
+          "line": 148,
+          "column": 24,
+          "position": 1025
+        },
+        "endLoc": {
+          "line": 158,
+          "column": 16,
+          "position": 1108
+        }
+      }
+    }
+  ]
+}

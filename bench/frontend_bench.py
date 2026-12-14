@@ -7,8 +7,8 @@ usage:
 network: bytes / requests that actually hit the network (cache hits excluded) for
          1) first visit of /login, 2) opening the dashboard, 3) a short session
          (type 50 characters, delete 5 transactions), 4) a repeat visit (reload).
-render:  time to process one keystroke in a transaction name (React render +
-         commit + layout) with N transactions on the dashboard; median of 40.
+render:  time to process one edit of a transaction amount (React render + commit +
+         style/layout) with N transactions on the dashboard; median of 55 (after 5 warm-up).
 """
 
 import csv
@@ -21,7 +21,7 @@ import httpx
 from playwright.sync_api import sync_playwright
 
 RENDER_SIZES = [100, 500, 1000, 2000]
-KEYSTROKES = 40
+KEYSTROKES = 60
 
 
 def seed(api_url, n):
@@ -124,21 +124,29 @@ def network(app_url, api_url, label, out):
 
 KEYSTROKE_JS = """
 async (count) => {
-  const input = document.querySelector('.transaction-name');
+  // Edit the amount of the first transaction, one step at a time. React flushes updates
+  // from discrete events (input) in a microtask, so after two awaited microtasks the
+  // render + commit are done; offsetHeight then forces style + layout synchronously.
+  // The balance text must have changed, proving the update was committed inside the window.
+  const input = document.querySelector('.transaction-value-number');
+  const balance = document.querySelector('#balance-display');
   const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-  const nextTask = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
-  const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
+  const pause = () => new Promise(r => setTimeout(r, 50));
   const times = [];
+  let unflushed = 0;
   for (let i = 0; i < count; i++) {
-    await nextFrame(); await nextTask();
+    await pause();
+    const before = balance.textContent;
     const t0 = performance.now();
-    setValue.call(input, input.value + 'x');
+    setValue.call(input, String(Number(input.value) + 1));
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    await nextTask();                 // React flushes the update
-    document.body.offsetHeight;       // force style + layout
+    await Promise.resolve();
+    await Promise.resolve();
+    document.body.offsetHeight;
     times.push(performance.now() - t0);
+    if (balance.textContent === before) unflushed++;
   }
-  return times;
+  return { times, unflushed };
 }
 """
 
@@ -150,7 +158,9 @@ def render(app_url, api_url, label, out):
         for n in RENDER_SIZES:
             ctx, page = open_dashboard(browser, app_url, seed(api_url, n), n)
             page.wait_for_timeout(1500)
-            times = page.evaluate(KEYSTROKE_JS, KEYSTROKES)[5:]  # drop warm-up
+            res = page.evaluate(KEYSTROKE_JS, KEYSTROKES)
+            assert res["unflushed"] == 0, f"{res['unflushed']} updates were not committed inside the timed window"
+            times = res["times"][5:]  # drop warm-up
             row = {"label": label, "transactions": n, "median_ms": round(statistics.median(times), 2),
                    "p95_ms": round(sorted(times)[int(len(times) * 0.95) - 1], 2)}
             print(row, flush=True)

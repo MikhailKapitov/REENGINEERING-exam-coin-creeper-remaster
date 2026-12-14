@@ -2,7 +2,7 @@
  "label": "legacy",
  "1_first_visit_login": {
   "requests": 32,
-  "kbytes": 2638.1,
+  "kbytes": 2639.5,
   "audio_requests": 0,
   "audio_kbytes": 0.0,
   "by_type": {
@@ -12,7 +12,7 @@
    },
    "Script": {
     "requests": 28,
-    "kbytes": 2256.5
+    "kbytes": 2258.1
    },
    "Stylesheet": {
     "requests": 1,
@@ -81,10 +81,10 @@
   }
  },
  "4_repeat_visit": {
-  "requests": 33,
-  "kbytes": 34.6,
-  "audio_requests": 8,
-  "audio_kbytes": 1.0,
+  "requests": 41,
+  "kbytes": 35.6,
+  "audio_requests": 16,
+  "audio_kbytes": 2.0,
   "by_type": {
    "Document": {
     "requests": 1,
@@ -98,21 +98,21 @@
     "requests": 1,
     "kbytes": 12.6
    },
-   "Image": {
-    "requests": 2,
-    "kbytes": 0.2
-   },
-   "Media": {
-    "requests": 8,
-    "kbytes": 0.8
-   },
    "Other": {
     "requests": 3,
     "kbytes": 0.0
    },
+   "Image": {
+    "requests": 2,
+    "kbytes": 0.2
+   },
    "Fetch": {
     "requests": 3,
     "kbytes": 4.2
+   },
+   "Media": {
+    "requests": 16,
+    "kbytes": 1.6
    }
   }
  }

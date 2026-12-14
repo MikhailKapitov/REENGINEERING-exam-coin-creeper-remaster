@@ -1,5 +1,5 @@
 label,transactions,median_ms,p95_ms
-legacy,100,3.3,4.3
-legacy,500,6.8,7.6
-legacy,1000,21.6,26.3
-legacy,2000,44.5,54.1
+legacy,100,3.4,4.1
+legacy,500,8.8,12.7
+legacy,1000,12.8,18.7
+legacy,2000,24.4,27.8
