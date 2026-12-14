@@ -2,7 +2,8 @@
 # Restore a database backup made by scripts/backup.sh.  usage: scripts/restore.sh backups/<file>.db
 # 1. checks the file (SQLite integrity + the users table) before touching anything,
 # 2. takes a safety backup of the current database (aborts if that fails),
-# 3. swaps the file in, 4. starts the backend and waits until the API answers through nginx;
+# 3. swaps the file in, 4. starts the same backend container again (same image version) and waits until
+#    the API answers through nginx;
 #    if the backend does not become healthy, the safety backup is put back.
 set -euo pipefail
 [ -f "${1:-}" ] || { echo "usage: $0 backups/<file>.db"; exit 1; }
@@ -25,7 +26,7 @@ swap_in() {  # copy as the app user (no root needed); replace atomically, drop t
     'cat > /data/.restore.db && mv /data/.restore.db /data/coin-creeper.db && rm -f /data/coin-creeper.db-wal /data/coin-creeper.db-shm' < "$1"
 }
 api_ok() {
-  for _ in $(seq 30); do
+  for _ in $(seq 60); do
     docker compose exec -T web wget -qO /dev/null http://127.0.0.1:8080/api/health 2>/dev/null && return 0
     sleep 1
   done
@@ -33,10 +34,10 @@ api_ok() {
 }
 
 docker compose stop backend
-if swap_in "$file" && docker compose up -d --wait backend && api_ok; then
+if swap_in "$file" && docker compose start backend && api_ok; then
   echo "restored $1"
 else
   echo "restore failed - putting the safety backup back"
-  docker compose stop backend; swap_in "$safety"; docker compose up -d --wait backend; api_ok || true
+  docker compose stop backend; swap_in "$safety"; docker compose start backend; api_ok || true
   exit 1
 fi

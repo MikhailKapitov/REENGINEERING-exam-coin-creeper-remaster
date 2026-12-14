@@ -1,32 +1,32 @@
 # Release / rollback / restore rehearsal, 2026-12-15; script: docs/evidence/rollback-rehearsal.sh
 
-### 02:32:32 release 2.0.0: build images with a version tag and deploy
+### 02:35:21 release 2.0.0: build images with a version tag and deploy
  Container coin-creeper-backend-1  Healthy
  Container coin-creeper-web-1  Healthy
 SMOKE TEST PASSED (http://localhost:8080)
 
-### 02:32:40 a user with data
+### 02:35:23 a user with data
 save balance=777: HTTP 200
 
-### 02:32:40 backend restart, then a full 'docker compose down' + 'up': data and login must survive
+### 02:35:23 backend restart, then a full 'docker compose down' + 'up': data and login must survive
 after restart:   {"balance": 777, "transactions": [], "tags": []}
 after down + up: {"balance": 777, "transactions": [], "tags": []}
 
-### 02:33:00 backup before the next deploy
-backups/coin-creeper-20261215-023300-323908526.db
+### 02:35:43 backup before the next deploy
+backups/coin-creeper-20261215-023543-855797397.db
 
-### 02:33:00 release 2.0.1 (deliberately broken: nginx proxies /api to a wrong port)
+### 02:35:44 release 2.0.1 (deliberately broken: nginx proxies /api to a wrong port)
  Container coin-creeper-web-1  Healthy
 backend: coin-creeper-backend:2.0.1 (Up 11 seconds (healthy))
 web: coin-creeper-web:2.0.1 (Up 5 seconds (healthy))
 
-### 02:33:13 smoke test after deploying 2.0.1
+### 02:35:57 smoke test after deploying 2.0.1
 ok   index.html served
 ok   client-side route /dashboard -> index.html
 FAIL: api health
 => SMOKE TEST FAILED: roll back
 
-### 02:33:13 rollback: previous images, no rebuild, same data volume
+### 02:35:57 rollback: previous images, no rebuild, same data volume
  Container coin-creeper-web-1  Healthy
 rollback took 12.6 s
 backend: coin-creeper-backend:2.0.0 (Up 11 seconds (healthy))
@@ -34,11 +34,11 @@ web: coin-creeper-web:2.0.0 (Up 5 seconds (healthy))
 SMOKE TEST PASSED (http://localhost:8080)
 data after rollback: {"balance": 777, "transactions": [], "tags": []}
 
-### 02:33:26 a data problem (simulated: wrong data saved), fixed by restoring the backup
+### 02:36:09 a data problem (simulated: wrong data saved), fixed by restoring the backup
 save balance=-1: HTTP 200
 damaged:  {"balance": -1, "transactions": [], "tags": []}
-safety backup of the current database: backups/coin-creeper-20261215-023326-705176754.db
-restored backups/coin-creeper-20261215-023300-323908526.db
+safety backup of the current database: backups/coin-creeper-20261215-023610-249881974.db
+restored backups/coin-creeper-20261215-023543-855797397.db
 restored: {"balance": 777, "transactions": [], "tags": []}
 
-### 02:33:34 done
+### 02:36:13 done
