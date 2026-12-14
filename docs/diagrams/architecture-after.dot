@@ -1,0 +1,15 @@
+digraph after {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, nodesep=0.5, ranksep=0.6, pad=0.2, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fillcolor="#f5f5f5", color="#999999", fontname="DejaVu Sans", fontsize=11];
+  edge  [color="#666666", fontname="DejaVu Sans", fontsize=9, fontcolor="#444444"];
+
+  subgraph cluster_browser { label="Browser"; color="#cccccc"; style=rounded;
+    spa [label="React SPA\n(production build)\nSHA-256 via @noble/hashes"]; }
+  subgraph cluster_compose { label="docker compose (one port)"; color="#257de0"; style=rounded;
+    nginx [label="web: nginx :8080\nstatic build (hashed, immutable)\nSPA fallback, gzip, CSP\n/api/* proxy", fillcolor="#e3effc", color="#257de0"];
+    api   [label="backend: uvicorn + FastAPI\nN workers (WEB_CONCURRENCY)\nnon-root, healthcheck\nnot published", fillcolor="#e3effc", color="#257de0"];
+    db    [label="SQLite (WAL)\nvolume 'data'\nusers + data + signing key", shape=cylinder, fillcolor="#e3effc", color="#257de0"]; }
+  spa -> nginx [label="http://localhost:8080\n/  /assets/*  /api/*"];
+  nginx -> api [label="/api/x -> /x"];
+  api -> db;
+}

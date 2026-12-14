@@ -1,0 +1,30 @@
+# Rollback rehearsal, 2026-12-14, script: docs/evidence/rollback-rehearsal.sh
+
+### 21:56:59 release 2.0.0: build images with a version tag and deploy
+ Container coin-creeper-backend-1  Healthy
+ Container coin-creeper-web-1  Healthy
+SMOKE TEST PASSED (http://localhost:8080)
+
+### 21:57:17 a user with data; backup before the next deploy
+save data: HTTP 200
+ coin-creeper-backend-1 copy coin-creeper-backend-1:/data/backup.db to backups/coin-creeper-20261214-215717.db Copying
+ coin-creeper-backend-1 copy coin-creeper-backend-1:/data/backup.db to backups/coin-creeper-20261214-215717.db Copied
+backups/coin-creeper-20261214-215717.db
+
+### 21:57:17 release 2.0.1 (deliberately broken: nginx proxies /api to a wrong port)
+ Container coin-creeper-web-1  Healthy
+coin-creeper-backend-1   coin-creeper-backend   2.0.1               linux/amd64         85850c018b8d        138MB               17 seconds ago
+coin-creeper-web-1       coin-creeper-web       2.0.1               linux/amd64         9a1b2880808a        69.1MB              17 seconds ago
+
+### 21:57:37 smoke test after deploying 2.0.1
+ok   index.html served
+ok   client-side route /dashboard -> index.html
+FAIL: api health
+=> SMOKE TEST FAILED: roll back
+
+### 21:57:37 rollback: previous images, no rebuild, same data volume
+ Container coin-creeper-web-1  Healthy
+coin-creeper-backend-1   coin-creeper-backend   2.0.0               linux/amd64         85850c018b8d        138MB               35 seconds ago
+coin-creeper-web-1       coin-creeper-web       2.0.0               linux/amd64         65a24f1b83cb        69.1MB              54 seconds ago
+SMOKE TEST PASSED (http://localhost:8080)
+{"balance": 777, "transactions": [], "tags": []}   <- data and session of the user created on 2.0.0
