@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router';
 import { useDataState } from '../context/data';
-import logo from '../images/Chicken Jockey.png';
+import logo from '../images/logo.webp';
 
 export default function Header() {
   const { token, logout } = useDataState();
