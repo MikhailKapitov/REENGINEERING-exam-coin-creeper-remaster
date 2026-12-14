@@ -270,7 +270,7 @@ table(s, [["Branch", "What changed (counts at merge time)"],
           ["test/frontend", "20 Vitest tests"],
           ["feat/docker", "nginx + Compose, backup/restore"],
           ["ci/pipeline", "GitHub Actions + identical local runner"],
-          ["fix/* (3 branches)", "findings of the independent review (6.7)"]],
+          ["fix/* (4 branches)", "findings of the independent review (6.7)"]],
       M, Inches(1.75), Inches(7.7), [0.37, 0.63], size=13, row_h=Inches(0.44))
 image(s, "modules-after.png", Inches(8.55), Inches(1.75), w=Inches(4.2))
 

@@ -289,10 +289,11 @@ saving the whole data document (lost updates with two open tabs); TypeScript; pi
 ## 5.1 Git workflow
 
 ```text
-$ git log --first-parent --format='%h %s' v1.0-legacy..main      (oldest first)
+$ git log --first-parent --format='%h %s' v1.0-legacy..main      (oldest first; annotations added)
 fc8fee8 Merge branch 'test/api-characterization'   B1: contract + defect tests, legacy baseline
 e63905f Merge branch 'bench/baseline'              B1/B10: benchmark scripts, legacy results
 17b3a83 Merge branch 'feat/backend-fastapi'        B2
+73e98ab chore: stop tracking Python bytecode cache (direct fix on main)
 3421888 Merge branch 'chore/frontend-deps'         B3
 81fd594 Merge branch 'fix/build-assets-api'        B4 (+ e2e tests)
 189ecb2 Merge branch 'refactor/frontend'           B5
@@ -300,7 +301,14 @@ e63905f Merge branch 'bench/baseline'              B1/B10: benchmark scripts, le
 ffa3380 Merge branch 'test/frontend'               B7
 36e92b3 Merge branch 'feat/docker'                 B8
 1f178cb Merge branch 'ci/pipeline'                 B9
-        ... bench/final, docs/report               B10, B11; tag v2.0.0
+5fd1830 Merge branch 'bench/final'                 B10
+a4940b0 Merge branch 'docs/report'                 B11 (first complete version)
+315fa77 Merge branch 'fix/backend-hardening'       B12: review round 1
+3d60a9a Merge branch 'fix/frontend-session'        B12: review round 1
+144ee77 Merge branch 'fix/ops-hardening'           B12: review round 1
+e92e010 Merge branch 'evidence/final'              B10/B11: evidence re-run, report corrected
+ccc6e7b Merge branch 'fix/restore-safety'          B12: review round 2
+        Merge branch 'docs/final'                  this version of the report; tag v2.0.0
 ```
 
 Each merge commit has one feature commit whose message explains *what* and *why*; every commit made with AI
