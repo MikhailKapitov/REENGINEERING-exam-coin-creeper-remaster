@@ -2,7 +2,7 @@
  "label": "new",
  "1_first_visit_login": {
   "requests": 5,
-  "kbytes": 111.7,
+  "kbytes": 112.0,
   "audio_requests": 0,
   "audio_kbytes": 0.0,
   "by_type": {
@@ -12,7 +12,7 @@
    },
    "Script": {
     "requests": 1,
-    "kbytes": 95.5
+    "kbytes": 95.9
    },
    "Stylesheet": {
     "requests": 1,
@@ -45,14 +45,14 @@
   }
  },
  "3_session_type50_delete5": {
-  "requests": 5,
-  "kbytes": 95.9,
-  "audio_requests": 4,
-  "audio_kbytes": 95.8,
+  "requests": 4,
+  "kbytes": 70.6,
+  "audio_requests": 3,
+  "audio_kbytes": 70.4,
   "by_type": {
    "Media": {
-    "requests": 4,
-    "kbytes": 95.8
+    "requests": 3,
+    "kbytes": 70.4
    },
    "Fetch": {
     "requests": 1,

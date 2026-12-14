@@ -1,0 +1,26 @@
+# Trivy 0.77.0 image scans (fixable HIGH/CRITICAL only), 2026-12-15
+# first-build = images built from commit a4940b0 (before fix/ops-hardening); latest = final images
+
+== coin-creeper-backend:first-build
+9 findings (4 distinct CVEs)
+  libc-bin                 2.41-12+deb13u5        fixed in 2.41-12+deb13u6        CVE-2026-136270 HIGH
+  libc6                    2.41-12+deb13u5        fixed in 2.41-12+deb13u6        CVE-2026-136270 HIGH
+  libssl3t64               3.5.9-1~deb13u1        fixed in 3.5.10-1~deb13u1       CVE-2026-107494 HIGH
+  libssl3t64               3.5.9-1~deb13u1        fixed in 3.5.10-1~deb13u1       CVE-2026-124709 HIGH
+  libzstd1                 1.5.7+dfsg-1           fixed in 1.5.7+dfsg-1+deb13u1   CVE-2026-124851 HIGH
+  openssl                  3.5.9-1~deb13u1        fixed in 3.5.10-1~deb13u1       CVE-2026-107494 HIGH
+  openssl                  3.5.9-1~deb13u1        fixed in 3.5.10-1~deb13u1       CVE-2026-124709 HIGH
+  openssl-provider-legacy  3.5.9-1~deb13u1        fixed in 3.5.10-1~deb13u1       CVE-2026-107494 HIGH
+  openssl-provider-legacy  3.5.9-1~deb13u1        fixed in 3.5.10-1~deb13u1       CVE-2026-124709 HIGH
+
+== coin-creeper-web:first-build
+3 findings (1 distinct CVEs)
+  busybox                  1.37.0-r31             fixed in 1.37.0-r32             CVE-2026-140044 HIGH
+  busybox-binsh            1.37.0-r31             fixed in 1.37.0-r32             CVE-2026-140044 HIGH
+  ssl_client               1.37.0-r31             fixed in 1.37.0-r32             CVE-2026-140044 HIGH
+
+== coin-creeper-backend:2.0.0
+0 findings (0 distinct CVEs)
+
+== coin-creeper-web:2.0.0
+0 findings (0 distinct CVEs)

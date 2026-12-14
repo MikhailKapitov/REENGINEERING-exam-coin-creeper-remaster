@@ -1,0 +1,13 @@
+{
+ "label": "new",
+ "chromium": {
+  "ogg_loads_opening_dashboard": 0,
+  "ogg_loads_while_typing_50_chars": 0,
+  "ogg_request_events_while_typing": 0
+ },
+ "firefox": {
+  "ogg_loads_opening_dashboard": 0,
+  "ogg_loads_while_typing_50_chars": 0,
+  "ogg_request_events_while_typing": 0
+ }
+}

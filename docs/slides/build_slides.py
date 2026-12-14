@@ -42,6 +42,7 @@ def rps(file, scenario, c):
 
 RENDER = {lbl: {int(r["transactions"]): float(r["median_ms"]) for r in rows(f"render-{lbl}.csv")} for lbl in ("legacy", "new")}
 NET = {lbl: json.load(open(RES / f"network-{lbl}.json")) for lbl in ("legacy", "new")}
+ROLLBACK_S = __import__("re").search(r"rollback took ([\d.]+) s", open(ROOT / "docs" / "evidence" / "rollback-rehearsal.log").read()).group(1)
 IDLE = {lbl: round(rps(f, "idle connection (requests in 5 s)", 1) * 5)
         for lbl, f in (("legacy", "backend-legacy.csv"), ("new", "backend-new-1w.csv"))}
 
@@ -126,12 +127,12 @@ def tile(slide, x, y, w, h, value, label, fill, color=INK):
 s = prs.slides.add_slide(BLANK)
 text(s, M, Inches(2.0), W - 2 * M, Inches(0.5), ["SFT7303 · SOFTWARE DEVELOPMENT MANAGEMENT AND REENGINEERING"], size=14, color=BLUE, bold=True)
 text(s, M, Inches(2.5), W - 2 * M, Inches(1.2), ["Re-engineering CoinCreeper"], size=48, bold=True)
-text(s, M, Inches(3.55), W - 2 * M, Inches(0.8), ["From a five-day exam prototype to a tested, containerised web application"], size=24, color=INK2)
+text(s, M, Inches(3.55), W - 2 * M, Inches(0.8), ["From a six-day exam prototype to a tested, containerised web application"], size=24, color=INK2)
 text(s, M, Inches(5.2), W - 2 * M, Inches(1.0), ["Mikhail Kapitov · group SE-261M · December 2026",
                                                  ("github.com/MikhailKapitov/REENGINEERING-exam-coin-creeper-remaster", {"size": 14, "color": INK2})], size=18)
 s.notes_slide.notes_text_frame.text = (
-    "Hello. My project re-engineers CoinCreeper, a small finance web app that Nodirbek and I built in five days "
-    "for last semester's frontend exam. Same app, same look, same API - but deployable, persistent, secure and tested.")
+    "Hello. My project re-engineers CoinCreeper, a small finance web app that Nodirbek and I built in six days "
+    "for a frontend exam in May 2025. Same app, same look, same API - but deployable, persistent, secure and tested.")
 
 # ---------- 2. system & problem ----------
 s = new_slide("A small app that could not be shipped", "1 · Problem definition",
@@ -144,7 +145,7 @@ text(s, Inches(7.1), Inches(1.75), Inches(5.6), Inches(5.3), [
      "~1,850 lines, 43 commits in 6 days (May 2025).", {"size": 16, "color": INK2, "space": 14}),
     ("The production build was broken: only the dev server worked", {"bullet": True}),
     ("A backend restart deleted every account and its data", {"bullet": True}),
-    ("21 known vulnerabilities; 17 of 17 dependencies outdated", {"bullet": True}),
+    ("21 known vulnerabilities; 17 of 18 dependencies outdated", {"bullet": True}),
     ("0 tests: any change is a gamble", {"bullet": True}),
     ("Stakeholders: users · maintainer/operator (me) · examiner · co-author", {"size": 15, "color": INK2, "space": 6}),
 ], size=18)
@@ -152,7 +153,7 @@ text(s, Inches(7.1), Inches(1.75), Inches(5.6), Inches(5.3), [
 # ---------- 3. objectives ----------
 s = new_slide("Objectives and measurable success criteria", "1 · Problem definition",
               "Constraints: four days, one developer, UI and HTTP API must not change. Each objective has a criterion that "
-              "a test or a measurement can check - I come back to this table at the end.")
+              "a test or a measurement can check - I come back to these objectives at the end.")
 table(s, [["#", "Objective", "Success criterion"],
           ["O1", "Deployable", "one command, one port; smoke test passes"],
           ["O2", "Durable data", "data and sessions survive restart and redeploy"],
@@ -182,12 +183,12 @@ text(s, M, Inches(5.25), Inches(7.6), Inches(2), [
 s = new_slide("Technical debt and baseline", "2 · Current state",
               "Hotspots by churn match the code review: styles.css, Dashboard, Settings, server.py. The most instructive "
               "commit: 'audio optimisations?' moved new Audio() into the render to pre-load sounds - never measured. "
-              "Before changing anything I wrote 16 black-box API tests: 12 describe the contract and pass on legacy; 4 "
-              "encode defects and fail on legacy.")
+              "Before changing anything I wrote black-box API tests: the contract tests (15 now) pass on legacy; the defect "
+              "tests (8 now, 4 of them added after the independent review) fail on legacy.")
 for i, (v, l, fill, col) in enumerate([("21", "known npm vulnerabilities\n(1 critical, 12 high)", ORANGE_BG, ORANGE),
                                        ("28", "ESLint problems\n(25 errors)", ORANGE_BG, ORANGE),
                                        ("5.3 %", "duplicated lines,\n11 clones", ORANGE_BG, ORANGE),
-                                       ("4 / 16", "API tests fail on legacy\n(the 4 defect tests)", ORANGE_BG, ORANGE)]):
+                                       ("8 / 23", "API tests fail on legacy\n(the 8 defect tests)", ORANGE_BG, ORANGE)]):
     tile(s, M + i * Inches(3.08), Inches(1.75), Inches(2.9), Inches(1.6), v, l, fill, col)
 table(s, [["Finding", "Impact"],
           ["Assets referenced as '/src/…' strings", "production build ships without images and sounds"],
@@ -216,7 +217,7 @@ table(s, [["Top risks", "Mitigation → outcome"],
           ["Backend swap changes the API", "contract tests first → 12/12 pass on both"],
           ["Users locked out by new hash library", "digest comparison → identical"],
           ["New framework slower", "benchmarks → trade-off found, documented"],
-          ["AI-written code wrong", "tests + measurement → 2 wrong assumptions caught"]],
+          ["AI-written code wrong", "tests, measurement, independent review → bugs found and fixed"]],
       Inches(6.9), Inches(1.7), Inches(5.85), [0.47, 0.53], size=13, row_h=Inches(0.5))
 image(s, "schedule.png", M, Inches(4.75), w=Inches(6.1))
 
@@ -268,8 +269,9 @@ table(s, [["Branch", "What changed"],
           ["perf/static-assets", "logo 372 → 7 kB, woff2 only, dead files removed"],
           ["test/frontend", "20 Vitest tests"],
           ["feat/docker", "nginx + Compose, backup/restore"],
-          ["ci/pipeline", "GitHub Actions + identical local runner"]],
-      M, Inches(1.75), Inches(7.7), [0.37, 0.63], size=13, row_h=Inches(0.47))
+          ["ci/pipeline", "GitHub Actions + identical local runner"],
+          ["fix/* (3 branches)", "findings of the independent review (6.7)"]],
+      M, Inches(1.75), Inches(7.7), [0.37, 0.63], size=13, row_h=Inches(0.44))
 image(s, "modules-after.png", Inches(8.55), Inches(1.75), w=Inches(4.2))
 
 # ---------- 10. testing & CI ----------
@@ -279,18 +281,19 @@ s = new_slide("Testing and CI/CD", "5 · Implementation",
               "violation. CI: backend and frontend jobs in parallel, then the whole stack in Docker with smoke and e2e tests; "
               "a version tag publishes images. The local runner produced the evidence log.")
 table(s, [["Level", "Tool", "Tests", "Legacy", "New"],
-          ["API contract (black-box)", "pytest + httpx", "12", "12 pass", "12 pass"],
-          ["Legacy-defect regression", "pytest", "4", "4 fail", "4 pass"],
-          ["Backend unit / integration", "pytest", "7", "–", "7 pass"],
-          ["Frontend unit / component", "Vitest", "20", "–", "20 pass"],
-          ["End-to-end UI (+ CSP)", "Playwright", "3", "–", "3 pass"],
-          ["Stack smoke test", "curl", "7 checks", "–", "pass"]],
+          ["API contract (black-box)", "pytest + httpx", "15", "15 pass", "15 pass"],
+          ["Legacy-defect regression", "pytest", "8", "8 fail", "8 pass"],
+          ["Backend unit / integration", "pytest", "12", "–", "12 pass"],
+          ["Frontend unit / component", "Vitest", "27", "–", "27 pass"],
+          ["End-to-end UI (+ CSP)", "Playwright", "4", "–", "4 pass"],
+          ["Stack smoke test", "curl", "7 checks", "–", "pass"],
+          ["Security scans", "Bandit, audits, Trivy", "4 tools", "21 vulns", "clean"]],
       M, Inches(1.75), Inches(7.5), [0.36, 0.2, 0.14, 0.15, 0.15], size=14, row_h=Inches(0.5))
 text(s, Inches(8.4), Inches(1.75), Inches(4.4), Inches(5), [
     ("CI pipeline (GitHub Actions)", {"bold": True, "size": 17, "space": 10}),
-    ("backend: pytest + coverage, pip-audit", {"bullet": True}),
-    ("frontend: lint, tests, build, npm audit", {"bullet": True}),
-    ("stack: compose up --wait, smoke, e2e", {"bullet": True}),
+    ("backend: pytest + coverage, Bandit, pip-audit", {"bullet": True}),
+    ("frontend: lint, tests + coverage, build, npm audit", {"bullet": True}),
+    ("stack: compose up --wait, Trivy, smoke, e2e", {"bullet": True}),
     ("release (tag v*): images → ghcr.io", {"bullet": True, "space": 16}),
     ("scripts/ci.sh = same steps locally; evidence: docs/evidence/ci-local.log — all checks passed", {"size": 14, "color": INK2}),
 ], size=15)
@@ -298,12 +301,13 @@ text(s, Inches(8.4), Inches(1.75), Inches(4.4), Inches(5), [
 # ---------- 11. results ----------
 s = new_slide("Before and after", "6 · Evaluation",
               "Static quality: zero known vulnerabilities, everything current, lint clean, duplication and complexity down, "
-              "tests from zero to 46 plus smoke. Backend coverage is high because the contract tests exercise all routes.")
+              "tests from zero to 66 plus a smoke test. Backend coverage is high because the contract tests exercise all routes.")
 SKIP = ("Python dependencies", "Non-blank lines", "Backend maintainability")  # in the report; too much for a slide
 METRICS = [r for r in json.load(open(ROOT / "docs" / "slides" / "metrics.json")) if not r[0].startswith(SKIP)]
 table(s, [["Metric", "v1.0-legacy", "v2.0.0"]] + METRICS, M, Inches(1.7), Inches(8.6), [0.4, 0.3, 0.3], size=13, row_h=Inches(0.43))
 tile(s, Inches(9.55), Inches(1.7), Inches(3.2), Inches(1.6), "21 → 0", "known vulnerabilities", GREEN_BG, RGBColor(0x00, 0x7a, 0x5e))
-tile(s, Inches(9.55), Inches(3.5), Inches(3.2), Inches(1.6), "0 → 46", "automated tests (+ smoke test)", GREEN_BG, RGBColor(0x00, 0x7a, 0x5e))
+TESTS = next(r[2] for r in METRICS if r[0] == "Automated tests").split()[0]
+tile(s, Inches(9.55), Inches(3.5), Inches(3.2), Inches(1.6), f"0 → {TESTS}", "automated tests (+ smoke test)", GREEN_BG, RGBColor(0x00, 0x7a, 0x5e))
 text(s, Inches(9.55), Inches(5.3), Inches(3.2), Inches(1.6), ["¹ legacy build is broken (no images/sounds)", "² legacy on its dev server, empty cache"], size=11, color=INK2)
 
 # ---------- 12. frontend performance ----------
@@ -343,19 +347,21 @@ for i, (v, l, fill, col) in enumerate([
 
 # ---------- 14. security, migration, rollback ----------
 s = new_slide("Security, migration and rollback", "6 · Evaluation",
-              "Security fixes are listed left; what is still open is listed honestly on the right. Migration: there was no data "
-              "to migrate - legacy kept everything in memory - and the API and password hashing are byte-compatible, so old and "
-              "new can replace each other. Rollback: every release is an image tag; backup before deploy; restore was rehearsed.")
+              "Fixed on the left, still open below it. Migration: there was no data to migrate - legacy kept everything in memory. "
+              "Compatibility: same HTTP contract and the same client-side password digest, so the new backend serves the old "
+              "client. Rollback: every release is an image tag; backup before deploy. All three were rehearsed: the broken "
+              "release was healthy according to Docker - only the smoke test caught it.")
 text(s, M, Inches(1.7), Inches(6), Inches(5.3), [
     ("Fixed", {"bold": True, "size": 18, "color": RGBColor(0x00, 0x7a, 0x5e)}),
-    ("0 known vulnerabilities; audits fail CI", {"bullet": True}),
+    ("0 known vulnerabilities; audits, Bandit, Trivy gate CI", {"bullet": True}),
     ("No passwords in logs, no token in console", {"bullet": True}),
-    ("Input validation; no crash on bad input", {"bullet": True}),
-    ("CSP + security headers; non-root containers", {"bullet": True}),
-    ("Backend not reachable from outside; 1 MB body limit", {"bullet": True, "space": 14}),
+    ("Typed validation: no crash on bad input", {"bullet": True}),
+    ("CSP + headers; containers non-root, read-only, no caps", {"bullet": True}),
+    ("Backend not published; 5 MB body limit", {"bullet": True, "space": 14}),
     ("Still open", {"bold": True, "size": 18, "color": ORANGE}),
     ("No HTTPS (terminate in front of nginx)", {"bullet": True}),
     ("No rate limit on /login; token in localStorage", {"bullet": True}),
+    ("Signing key in backups unless SECRET_KEY is set", {"bullet": True}),
 ], size=16)
 text(s, Inches(6.9), Inches(1.7), Inches(5.85), Inches(5.3), [
     ("Rollback procedure", {"bold": True, "size": 18}),
@@ -363,25 +369,26 @@ text(s, Inches(6.9), Inches(1.7), Inches(5.85), Inches(5.3), [
     ("2. APP_VERSION=x.y.z docker compose up -d", {}),
     ("3. smoke test fails → APP_VERSION=<previous> … --no-build", {}),
     ("4. data problem → scripts/restore.sh <backup>", {"space": 14}),
-    ("Rehearsed", {"bold": True, "size": 18}),
-    ("restart and down/up: data and sessions kept", {"bullet": True}),
-    ("backup → change → restore: change undone", {"bullet": True}),
-    ("deploy 2.0.0 → bad 2.0.1 → roll back to 2.0.0", {"bullet": True}),
+    ("Rehearsed (docs/evidence)", {"bold": True, "size": 18}),
+    ("restart and down/up: data and session kept", {"bullet": True}),
+    (f"2.0.0 → broken 2.0.1 (healthy, smoke red) → rollback in {ROLLBACK_S} s", {"bullet": True}),
+    ("damaged data → restore.sh → data back", {"bullet": True}),
 ], size=16)
 
 # ---------- 15. conclusions ----------
 s = new_slide("Results, limits, next steps", "7 · Conclusions",
               "All seven objectives are met; O6 with the documented trade-off on single-worker throughput. Limits: measurements "
               "on one laptop; the legacy network numbers come from the dev server because that was the only way it ran; CI ran "
-              "locally until the repository is pushed. AI: allowed by the instructor, used throughout, declared in every commit; "
+              "locally until the repository is pushed. AI: allowed by the instructor, used throughout, declared in every non-merge commit; "
               "I set scope and decisions and verified the results - three times measurement showed that an assumption was wrong. "
               "Then the demo.")
 text(s, M, Inches(1.7), Inches(6.1), Inches(5.3), [
     ("Objectives O1–O7 met (O6 with a documented trade-off)", {"bullet": True}),
     ("Measurement corrected me three times: the audio hypothesis and two flawed benchmark methods", {"bullet": True}),
+    ("Independent review found 2 data-loss bugs and a deployment bug my tests missed → fixed, with regression tests", {"bullet": True}),
     ("Characterization tests made a backend replacement safe", {"bullet": True, "space": 14}),
     ("Limitations", {"bold": True}),
-    ("one machine; legacy only ran on the dev server", {"bullet": True, "size": 15}),
+    ("one machine, one final benchmark run; legacy only ran on the dev server", {"bullet": True, "size": 15}),
     ("GitHub Actions run after push; Chromium-only e2e", {"bullet": True, "size": 15}),
 ], size=16)
 text(s, Inches(6.9), Inches(1.7), Inches(5.85), Inches(5.3), [
@@ -390,10 +397,11 @@ text(s, Inches(6.9), Inches(1.7), Inches(5.85), Inches(5.3), [
     ("Per-transaction API (no lost updates across tabs)", {"bullet": True}),
     ("TypeScript; base images pinned by digest", {"bullet": True, "space": 14}),
     ("AI use", {"bold": True}),
-    ("Permitted by the instructor; used for analysis, code, tests, docs. Declared in every commit "
-     "(Co-Authored-By) and in the report. Scope, decisions and verification: mine.", {"size": 15, "color": INK2}),
+    ("Permitted by the instructor; used for analysis, code, tests, docs; declared in every non-merge commit "
+     "(Co-Authored-By) and in the report. Scope and decisions: mine; results checked by tests, measurements "
+     "and an independent review.", {"size": 15, "color": INK2}),
 ], size=16)
-text(s, M, Inches(6.6), W - 2 * M, Inches(0.6), ["Demo: docker compose up → register → add/delete → restart → still there → /api/docs → smoke test"],
+text(s, M, Inches(6.6), W - 2 * M, Inches(0.6), ["Demo: API_DOCS=1 docker compose up → register → add/delete → restart → still there → /api/docs → smoke test"],
      size=16, bold=True, color=BLUE)
 
 prs.save(OUT)

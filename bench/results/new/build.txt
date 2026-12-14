@@ -19,8 +19,8 @@ dist/assets/Firework_large_blast_far-DMJ8wO-a.ogg   21.91 kB
 dist/assets/Explosion4-Bs8mSN9q.ogg                 25.09 kB
 dist/assets/Explosion2-KmOKC6GC.ogg                 25.24 kB
 dist/assets/Explosion3-BYPq0L_q.ogg                 25.29 kB
-dist/assets/index-C-x6C0ic.css                       8.94 kB │ gzip:  2.17 kB
-dist/assets/Stats-BvYBf2aG.js                      170.39 kB │ gzip: 59.33 kB
-dist/assets/index-Bu6k04aj.js                      294.00 kB │ gzip: 98.29 kB
+dist/assets/index-Be5Ywk51.css                       9.05 kB │ gzip:  2.20 kB
+dist/assets/Stats-DuEMpEqQ.js                      170.39 kB │ gzip: 59.33 kB
+dist/assets/index-DIprs9UL.js                      295.05 kB │ gzip: 98.60 kB
 
-✓ built in 298ms
+✓ built in 274ms

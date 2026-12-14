@@ -1,16 +1,16 @@
 label,scenario,concurrency,rps,p50_ms,p95_ms,p99_ms,errors
-new (1 worker),GET /data,1,931.07,1,2,2,0
-new (1 worker),POST /data,1,846.97,1,2,3,0
-new (1 worker),GET /data,8,1309.44,6,8,10,0
-new (1 worker),POST /data,8,979.39,7,14,27,0
-new (1 worker),GET /data,32,1393.0,22,35,43,0
-new (1 worker),POST /data,32,1020.05,29,48,82,0
-new (1 worker),GET /data,64,1393.23,45,56,67,0
-new (1 worker),POST /data,64,939.38,56,109,188,0
-new (1 worker),GET /data,128,1314.59,97,114,119,0
-new (1 worker),POST /data,128,959.3,125,165,247,0
-new (1 worker),POST /login,1,18.98,52,60,65,0
-new (1 worker),POST /login,4,33.21,117,132,138,0
-new (1 worker),POST /login,8,32.79,241,270,306,0
-new (1 worker),POST /login,16,31.65,490,584,644,0
-new (1 worker),idle connection (requests in 5 s),1,71.6,,,,
+new (1 worker),GET /data,1,1000.07,1,1,2,0
+new (1 worker),POST /data,1,841.0,1,2,2,0
+new (1 worker),GET /data,8,1286.12,6,8,11,0
+new (1 worker),POST /data,8,989.37,7,14,28,0
+new (1 worker),GET /data,32,1385.9,22,31,39,0
+new (1 worker),POST /data,32,1041.83,27,45,103,0
+new (1 worker),GET /data,64,1387.42,46,60,66,0
+new (1 worker),POST /data,64,1038.19,53,103,181,0
+new (1 worker),GET /data,128,1383.96,92,107,116,0
+new (1 worker),POST /data,128,985.98,123,162,228,0
+new (1 worker),POST /login,1,18.49,53,60,62,0
+new (1 worker),POST /login,4,34.13,115,128,139,0
+new (1 worker),POST /login,8,33.53,236,274,282,0
+new (1 worker),POST /login,16,32.4,474,567,594,0
+new (1 worker),idle connection (requests in 5 s),1,73.8,,,,

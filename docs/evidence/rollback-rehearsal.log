@@ -1,30 +1,44 @@
-# Rollback rehearsal, 2026-12-14, script: docs/evidence/rollback-rehearsal.sh
+# Release / rollback / restore rehearsal, 2026-12-15; script: docs/evidence/rollback-rehearsal.sh
 
-### 21:56:59 release 2.0.0: build images with a version tag and deploy
+### 02:17:15 release 2.0.0: build images with a version tag and deploy
  Container coin-creeper-backend-1  Healthy
  Container coin-creeper-web-1  Healthy
 SMOKE TEST PASSED (http://localhost:8080)
 
-### 21:57:17 a user with data; backup before the next deploy
-save data: HTTP 200
- coin-creeper-backend-1 copy coin-creeper-backend-1:/data/backup.db to backups/coin-creeper-20261214-215717.db Copying
- coin-creeper-backend-1 copy coin-creeper-backend-1:/data/backup.db to backups/coin-creeper-20261214-215717.db Copied
-backups/coin-creeper-20261214-215717.db
+### 02:17:29 a user with data
+save balance=777: HTTP 200
 
-### 21:57:17 release 2.0.1 (deliberately broken: nginx proxies /api to a wrong port)
+### 02:17:29 backend restart, then a full 'docker compose down' + 'up': data and login must survive
+after restart:   {"balance": 777, "transactions": [], "tags": []}
+after down + up: {"balance": 777, "transactions": [], "tags": []}
+
+### 02:17:50 backup before the next deploy
+backups/coin-creeper-20261215-021750-156755927.db
+
+### 02:17:50 release 2.0.1 (deliberately broken: nginx proxies /api to a wrong port)
  Container coin-creeper-web-1  Healthy
-coin-creeper-backend-1   coin-creeper-backend   2.0.1               linux/amd64         85850c018b8d        138MB               17 seconds ago
-coin-creeper-web-1       coin-creeper-web       2.0.1               linux/amd64         9a1b2880808a        69.1MB              17 seconds ago
+backend: coin-creeper-backend:2.0.1 (Up 11 seconds (healthy))
+web: coin-creeper-web:2.0.1 (Up 5 seconds (healthy))
 
-### 21:57:37 smoke test after deploying 2.0.1
+### 02:18:10 smoke test after deploying 2.0.1
 ok   index.html served
 ok   client-side route /dashboard -> index.html
 FAIL: api health
 => SMOKE TEST FAILED: roll back
 
-### 21:57:37 rollback: previous images, no rebuild, same data volume
+### 02:18:10 rollback: previous images, no rebuild, same data volume
  Container coin-creeper-web-1  Healthy
-coin-creeper-backend-1   coin-creeper-backend   2.0.0               linux/amd64         85850c018b8d        138MB               35 seconds ago
-coin-creeper-web-1       coin-creeper-web       2.0.0               linux/amd64         65a24f1b83cb        69.1MB              54 seconds ago
+rollback took 12.0 s
+backend: coin-creeper-backend:2.0.0 (Up 11 seconds (healthy))
+web: coin-creeper-web:2.0.0 (Up 5 seconds (healthy))
 SMOKE TEST PASSED (http://localhost:8080)
-{"balance": 777, "transactions": [], "tags": []}   <- data and session of the user created on 2.0.0
+data after rollback: {"balance": 777, "transactions": [], "tags": []}
+
+### 02:18:22 a data problem (simulated: wrong data saved), fixed by restoring the backup
+save balance=-1: HTTP 200
+damaged:  {"balance": -1, "transactions": [], "tags": []}
+safety backup of the current database: backups/coin-creeper-20261215-021822-626642369.db
+restored backups/coin-creeper-20261215-021750-156755927.db
+restored: {"balance": 777, "transactions": [], "tags": []}
+
+### 02:18:30 done

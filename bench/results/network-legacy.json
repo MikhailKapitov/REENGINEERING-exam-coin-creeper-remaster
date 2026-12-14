@@ -70,21 +70,21 @@
   "audio_requests": 0,
   "audio_kbytes": 0.0,
   "by_type": {
-   "Other": {
-    "requests": 1,
-    "kbytes": 0.0
-   },
    "Fetch": {
     "requests": 1,
     "kbytes": 0.2
+   },
+   "Other": {
+    "requests": 1,
+    "kbytes": 0.0
    }
   }
  },
  "4_repeat_visit": {
-  "requests": 41,
-  "kbytes": 35.6,
-  "audio_requests": 16,
-  "audio_kbytes": 2.0,
+  "requests": 39,
+  "kbytes": 35.3,
+  "audio_requests": 14,
+  "audio_kbytes": 1.7,
   "by_type": {
    "Document": {
     "requests": 1,
@@ -111,8 +111,8 @@
     "kbytes": 4.2
    },
    "Media": {
-    "requests": 16,
-    "kbytes": 1.6
+    "requests": 14,
+    "kbytes": 1.4
    }
   }
  }

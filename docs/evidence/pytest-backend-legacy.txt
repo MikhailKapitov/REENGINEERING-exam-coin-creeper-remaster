@@ -1,4 +1,6 @@
-............FFFF                                                         [100%]
+# Contract + legacy-defect tests run against the legacy server (git tag v1.0-legacy, python server.py), 2026-12-15
+# API_URL=http://localhost:8000 pytest tests/test_api_contract.py tests/test_legacy_defects.py
+...............FFFFFFFF                                                  [100%]
 =================================== FAILURES ===================================
 _____________ test_register_without_password_is_a_400_not_a_crash ______________
 
@@ -64,8 +66,8 @@ E                   httpcore.RemoteProtocolError: Server disconnected without se
 
 The above exception was the direct cause of the following exception:
 
-client = <httpx.Client object at 0x7adebe0c9280>
-creds = {'email': 'user-6b620b16@test.local', 'password': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+client = <httpx.Client object at 0x7e778f00bf80>
+creds = {'email': 'user-1c769af2@test.local', 'password': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
 
     def test_register_without_password_is_a_400_not_a_crash(client, creds):
         # Legacy hashed the password before validating it -> TypeError, connection dropped.
@@ -186,7 +188,7 @@ E                   httpcore.RemoteProtocolError: Server disconnected without se
 
 The above exception was the direct cause of the following exception:
 
-client = <httpx.Client object at 0x7adebe0c8c20>
+client = <httpx.Client object at 0x7e778f054b00>
 
     def test_login_with_non_string_email_is_a_400_not_a_crash(client):
         # Legacy did `email in users` with a list -> TypeError (unhashable), connection dropped.
@@ -245,8 +247,8 @@ E           httpx.RemoteProtocolError: Server disconnected without sending a res
 ../../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:118: RemoteProtocolError
 _______________________ test_data_must_be_a_json_object ________________________
 
-client = <httpx.Client object at 0x7adebe0cbc80>
-token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXItN2FmMDEzM2NAdGVzdC5sb2NhbCIsImV4cCI6MTc5NzI2ODUwOH0.QN6HH3sEauw7cTpKLPQ7zSkfCskZJIgKQS_-T0YqQEI'
+client = <httpx.Client object at 0x7e778f055df0>
+token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXItYjM2ODJlNzFAdGVzdC5sb2NhbCIsImV4cCI6MTc5NzI4NjI5NX0.MLaCrJZACGIT8aHxEptAGSyP77Eqdy5eDjSGk0weiKA'
 
     def test_data_must_be_a_json_object(client, token):
         # Legacy stored any JSON (e.g. a list), which then broke the frontend on next load.
@@ -256,6 +258,45 @@ E       assert 200 == 400
 E        +  where 200 = <Response [200 OK]>.status_code
 
 tests/test_legacy_defects.py:29: AssertionError
+________________________ test_data_with_nan_is_rejected ________________________
+
+client = <httpx.Client object at 0x7e778f063380>
+token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXItNDE5Yzc2MzVAdGVzdC5sb2NhbCIsImV4cCI6MTc5NzI4NjI5NX0.Z4_huD3drPs5XwBTY9l363mwYBvqMUsUj0DdG1BaGwU'
+
+    def test_data_with_nan_is_rejected(client, token):
+        # Legacy stored NaN/Infinity and then served invalid JSON on every later GET.
+        r = client.post("/data", content=b'{"balance": NaN, "transactions": [], "tags": []}',
+                        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_legacy_defects.py:37: AssertionError
+___________________ test_empty_email_or_password_is_rejected ___________________
+
+client = <httpx.Client object at 0x7e778f0624b0>
+
+    def test_empty_email_or_password_is_rejected(client):
+        for creds in ({"email": "", "password": "a" * 64}, {"email": "x@test.local", "password": ""}):
+            r = client.post("/register", json=creds)
+>           assert r.status_code == 400
+E           assert 200 == 400
+E            +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_legacy_defects.py:44: AssertionError
+_________________ test_unencodable_email_is_a_400_not_a_crash __________________
+
+client = <httpx.Client object at 0x7e778f0aa2d0>
+
+    def test_unencodable_email_is_a_400_not_a_crash(client):
+        # A lone surrogate is valid JSON but cannot be stored or put in a token (legacy: crash).
+        r = client.post("/register", content=b'{"email": "\\ud800@test.local", "password": "x"}',
+                        headers={"Content-Type": "application/json"})
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_legacy_defects.py:52: AssertionError
 ____________ test_one_idle_connection_does_not_block_other_clients _____________
 
     @contextlib.contextmanager
@@ -322,7 +363,7 @@ api_url = 'http://localhost:8000'
 >           r = httpx.get(f"{api_url}/nope", timeout=3)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_legacy_defects.py:39: 
+tests/test_legacy_defects.py:63: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 ../../.venv/lib/python3.12/site-packages/httpx/_api.py:195: in get
     return request(
@@ -374,9 +415,134 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 E           httpx.ReadTimeout: timed out
 
 ../../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:118: ReadTimeout
+_________________ test_deeply_nested_json_is_a_400_not_a_crash _________________
+
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> typing.Iterator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+>           yield
+
+../../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:250: in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py:256: in handle_request
+    raise exc from None
+../../.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py:236: in handle_request
+    response = connection.handle_request(
+../../.venv/lib/python3.12/site-packages/httpcore/_sync/connection.py:103: in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py:136: in handle_request
+    raise exc
+../../.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py:106: in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py:177: in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <HTTP11Connection ['http://localhost:8000', CLOSED, Request Count: 1]>
+timeout = 10
+
+    def _receive_event(
+        self, timeout: float | None = None
+    ) -> h11.Event | type[h11.PAUSED]:
+        while True:
+            with map_exceptions({h11.RemoteProtocolError: RemoteProtocolError}):
+                event = self._h11_state.next_event()
+    
+            if event is h11.NEED_DATA:
+                data = self._network_stream.read(
+                    self.READ_NUM_BYTES, timeout=timeout
+                )
+    
+                # If we feed this case through h11 we'll raise an exception like:
+                #
+                #     httpcore.RemoteProtocolError: can't handle event type
+                #     ConnectionClosed when role=SERVER and state=SEND_RESPONSE
+                #
+                # Which is accurate, but not very informative from an end-user
+                # perspective. Instead we handle this case distinctly and treat
+                # it as a ConnectError.
+                if data == b"" and self._h11_state.their_state == h11.SEND_RESPONSE:
+                    msg = "Server disconnected without sending a response."
+>                   raise RemoteProtocolError(msg)
+E                   httpcore.RemoteProtocolError: Server disconnected without sending a response.
+
+../../.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py:231: RemoteProtocolError
+
+The above exception was the direct cause of the following exception:
+
+client = <httpx.Client object at 0x7e778f0aba70>
+
+    def test_deeply_nested_json_is_a_400_not_a_crash(client):
+        # Legacy: json.loads raised RecursionError (not JSONDecodeError) -> unhandled -> dropped connection.
+>       r = client.post("/register", content=b"[" * 100_000 + b"]" * 100_000, headers={"Content-Type": "application/json"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_legacy_defects.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:249: in handle_request
+    with map_httpcore_exceptions():
+/usr/lib/python3.12/contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> typing.Iterator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+            yield
+        except Exception as exc:
+            mapped_exc = None
+    
+            for from_exc, to_exc in HTTPCORE_EXC_MAP.items():
+                if not isinstance(exc, from_exc):
+                    continue
+                # We want to map to the most specific exception we can find.
+                # Eg if `exc` is an `httpcore.ReadTimeout`, we want to map to
+                # `httpx.ReadTimeout`, not just `httpx.TimeoutException`.
+                if mapped_exc is None or issubclass(to_exc, mapped_exc):
+                    mapped_exc = to_exc
+    
+            if mapped_exc is None:  # pragma: no cover
+                raise
+    
+            message = str(exc)
+>           raise mapped_exc(message) from exc
+E           httpx.RemoteProtocolError: Server disconnected without sending a response.
+
+../../.venv/lib/python3.12/site-packages/httpx/_transports/default.py:118: RemoteProtocolError
 =========================== short test summary info ============================
 FAILED tests/test_legacy_defects.py::test_register_without_password_is_a_400_not_a_crash
 FAILED tests/test_legacy_defects.py::test_login_with_non_string_email_is_a_400_not_a_crash
 FAILED tests/test_legacy_defects.py::test_data_must_be_a_json_object - assert...
+FAILED tests/test_legacy_defects.py::test_data_with_nan_is_rejected - assert ...
+FAILED tests/test_legacy_defects.py::test_empty_email_or_password_is_rejected
+FAILED tests/test_legacy_defects.py::test_unencodable_email_is_a_400_not_a_crash
 FAILED tests/test_legacy_defects.py::test_one_idle_connection_does_not_block_other_clients
-4 failed, 12 passed in 4.09s
+FAILED tests/test_legacy_defects.py::test_deeply_nested_json_is_a_400_not_a_crash
+8 failed, 15 passed in 4.44s

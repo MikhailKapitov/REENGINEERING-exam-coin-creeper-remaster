@@ -1,12 +1,12 @@
 {
   "statistics": {
-    "detectionDate": "2026-12-14T16:55:12.119Z",
+    "detectionDate": "2026-12-14T21:18:58.026Z",
     "formats": {
       "python": {
         "sources": {
           "backend/app/storage.py": {
             "lines": 82,
-            "tokens": 723,
+            "tokens": 728,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -17,8 +17,8 @@
             "newClones": 0
           },
           "backend/app/main.py": {
-            "lines": 133,
-            "tokens": 1163,
+            "lines": 184,
+            "tokens": 1712,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -30,8 +30,8 @@
           }
         },
         "total": {
-          "lines": 215,
-          "tokens": 1886,
+          "lines": 266,
+          "tokens": 2440,
           "sources": 2,
           "clones": 0,
           "duplicatedLines": 0,
@@ -105,8 +105,8 @@
             "newClones": 0
           },
           "frontend/src/context/data.js": {
-            "lines": 61,
-            "tokens": 864,
+            "lines": 64,
+            "tokens": 894,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -201,8 +201,8 @@
             "newClones": 0
           },
           "frontend/src/api.js": {
-            "lines": 55,
-            "tokens": 519,
+            "lines": 58,
+            "tokens": 543,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -213,8 +213,8 @@
             "newClones": 0
           },
           "frontend/src/App.jsx": {
-            "lines": 11,
-            "tokens": 181,
+            "lines": 35,
+            "tokens": 413,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -226,8 +226,8 @@
           }
         },
         "total": {
-          "lines": 321,
-          "tokens": 3968,
+          "lines": 351,
+          "tokens": 4254,
           "sources": 15,
           "clones": 0,
           "duplicatedLines": 0,
@@ -301,8 +301,8 @@
             "newClones": 0
           },
           "frontend/src/context/DataContext.jsx": {
-            "lines": 50,
-            "tokens": 724,
+            "lines": 90,
+            "tokens": 1154,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -373,8 +373,8 @@
             "newClones": 0
           },
           "frontend/src/App.jsx": {
-            "lines": 39,
-            "tokens": 462,
+            "lines": 63,
+            "tokens": 689,
             "sources": 1,
             "clones": 0,
             "duplicatedLines": 0,
@@ -386,8 +386,8 @@
           }
         },
         "total": {
-          "lines": 456,
-          "tokens": 4890,
+          "lines": 520,
+          "tokens": 5547,
           "sources": 12,
           "clones": 0,
           "duplicatedLines": 0,
@@ -401,41 +401,41 @@
       "css": {
         "sources": {
           "frontend/src/css/styles.css": {
-            "lines": 626,
-            "tokens": 4119,
+            "lines": 636,
+            "tokens": 4170,
             "sources": 1,
             "clones": 6,
             "duplicatedLines": 56,
             "duplicatedTokens": 466,
-            "percentage": 8.95,
-            "percentageTokens": 11.31,
+            "percentage": 8.81,
+            "percentageTokens": 11.18,
             "newDuplicatedLines": 0,
             "newClones": 0
           }
         },
         "total": {
-          "lines": 626,
-          "tokens": 4119,
+          "lines": 636,
+          "tokens": 4170,
           "sources": 1,
           "clones": 3,
           "duplicatedLines": 28,
           "duplicatedTokens": 233,
-          "percentage": 4.47,
-          "percentageTokens": 5.66,
+          "percentage": 4.4,
+          "percentageTokens": 5.59,
           "newDuplicatedLines": 0,
           "newClones": 0
         }
       }
     },
     "total": {
-      "lines": 1618,
-      "tokens": 14863,
+      "lines": 1773,
+      "tokens": 16411,
       "sources": 30,
       "clones": 3,
       "duplicatedLines": 28,
       "duplicatedTokens": 233,
-      "percentage": 1.73,
-      "percentageTokens": 1.57,
+      "percentage": 1.58,
+      "percentageTokens": 1.42,
       "newDuplicatedLines": 0,
       "newClones": 0
     }
