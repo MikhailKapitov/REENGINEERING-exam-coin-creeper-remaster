@@ -308,7 +308,8 @@ a4940b0 Merge branch 'docs/report'                 B11 (first complete version)
 144ee77 Merge branch 'fix/ops-hardening'           B12: review round 1
 e92e010 Merge branch 'evidence/final'              B10/B11: evidence re-run, report corrected
 ccc6e7b Merge branch 'fix/restore-safety'          B12: review round 2
-        Merge branch 'docs/final'                  this version of the report; tag v2.0.0
+        Merge branch 'docs/final'                  this version of the report
+        Merge branch 'fix/restore-keeps-version'   restore keeps the image version; tag v2.0.0
 ```
 
 Each merge commit has one feature commit whose message explains *what* and *why*; every commit made with AI
