@@ -1,0 +1,8 @@
+__pycache__/
+.coverage*
+.coveragerc
+pytest.ini
+tests/
+data/
+requirements-dev.txt
+Dockerfile

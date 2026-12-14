@@ -25,8 +25,11 @@ def page(browser):
     ctx = browser.new_context()
     page = ctx.new_page()
     page.on("dialog", lambda d: d.accept())  # "Are you sure you want to log out?"
+    csp_violations = []
+    page.on("console", lambda m: csp_violations.append(m.text) if "Content Security Policy" in m.text else None)
     yield page
     ctx.close()
+    assert csp_violations == [], "the Content-Security-Policy blocked something the app needs"
 
 
 def register(page, email, password="correct horse battery staple"):
