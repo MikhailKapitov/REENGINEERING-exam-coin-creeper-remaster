@@ -7,7 +7,7 @@ COPY . .
 RUN npm run build
 
 # 2) serve it with nginx, which also proxies /api to the backend
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 # security fixes for Alpine packages released after the base image was built (checked by Trivy in CI)
 RUN apk upgrade --no-cache
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
