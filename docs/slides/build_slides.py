@@ -125,6 +125,7 @@ def tile(slide, x, y, w, h, value, label, fill, color=INK):
 
 # ---------- 1. title ----------
 s = prs.slides.add_slide(BLANK)
+image(s, "iitu-logo.png", M, Inches(0.7), h=Inches(0.6))
 text(s, M, Inches(2.0), W - 2 * M, Inches(0.5), ["SFT7303 · SOFTWARE DEVELOPMENT MANAGEMENT AND REENGINEERING"], size=14, color=BLUE, bold=True)
 text(s, M, Inches(2.5), W - 2 * M, Inches(1.2), ["Re-engineering CoinCreeper"], size=48, bold=True)
 text(s, M, Inches(3.55), W - 2 * M, Inches(0.8), ["From a six-day exam prototype to a tested, containerised web application"], size=24, color=INK2)
